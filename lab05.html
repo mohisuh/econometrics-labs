@@ -186,13 +186,14 @@ a:hover { text-decoration: underline; }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: 325px 1fr;
+  grid-template-columns: 325px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
+.grid-2 > *, .charts-2 > * { min-width: 0; }
 .charts-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -240,6 +241,8 @@ input[type="range"] {
   accent-color: var(--blue);
   cursor: pointer;
   height: 6px;
+  direction: ltr;
+  display: block;
 }
 
 .range-bounds {
@@ -248,6 +251,7 @@ input[type="range"] {
   font-size: 0.74rem;
   color: var(--muted);
   direction: ltr;
+  unicode-bidi: isolate;
   margin-top: 2px;
 }
 
@@ -675,7 +679,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
             <span>مستوى الثقة</span>
             <span class="control-val" id="l5ConfVal">95%</span>
           </div>
-          <input type="range" id="l5Conf" min="1" max="3" step="1" value="2">
+          <input type="range" dir="ltr" id="l5Conf" min="1" max="3" step="1" value="2">
           <div class="range-bounds"><span>90%</span><span>95%</span><span>99%</span></div>
         </div>
         <div class="control-group">
@@ -683,7 +687,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
             <span>حجم كل عينة (<span class="ltr">n</span> قطعة أرض)</span>
             <span class="control-val" id="l5NVal">15</span>
           </div>
-          <input type="range" id="l5N" min="7" max="60" step="1" value="15">
+          <input type="range" dir="ltr" id="l5N" min="7" max="60" step="1" value="15">
           <div class="range-bounds"><span>7</span><span>30</span><span>60</span></div>
         </div>
         <div class="btn-row">
@@ -734,8 +738,8 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
             <span>قيمة السماد المختبَرة (<span class="ltr">X₀</span> كغ/هكتار)</span>
             <span class="control-val" id="l5X0Val">55</span>
           </div>
-          <input type="range" id="l5X0" min="10" max="90" step="1" value="55">
-          <div class="range-bounds"><span>10</span><span>40 (الوسط)</span><span>90</span></div>
+          <input type="range" dir="ltr" id="l5X0" min="10" max="90" step="1" value="55">
+          <div class="range-bounds"><span>10</span><span>50</span><span>90</span></div>
         </div>
         <p style="font-size:0.84rem; color:#475569; margin-bottom:10px;">يستند هذا التبويب إلى بيانات مثال الوقف الزراعي الأصلية في الكتاب (<span class="ltr">n = 7, X̄ = 40, s = 0.3485, Ŷ₀ = 3.286 + 0.0679 X₀</span>)، ويختبر الادعاء القائل بأن المحصول يساوي <span class="ltr">7.50</span> طن/هكتار عند <span class="ltr">X₀</span> (اختبار جانب واحد، مستوى 5%، قيمة حرجة <span class="ltr">t₀.₀₅ = 2.015</span>).</p>
         <div class="btn-row">
@@ -812,7 +816,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
       <p>تم التحقق حسابياً من مطابقة أرقام التبويب الثاني (b₀=3.2857، b₁=0.0679، s=0.3485، SE_mean=0.165، t_mean=-2.93، SE_ind=0.385، t_ind=-1.25 عند X₀=55) للكتاب تماماً.</p>
 
       <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
-      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الإصدار: <strong>1.1</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
       <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
     </div>
   </details>

@@ -186,13 +186,14 @@ a:hover { text-decoration: underline; }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: 325px 1fr;
+  grid-template-columns: 325px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
+.grid-2 > *, .charts-2 > * { min-width: 0; }
 .charts-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -240,6 +241,8 @@ input[type="range"] {
   accent-color: var(--blue);
   cursor: pointer;
   height: 6px;
+  direction: ltr;
+  display: block;
 }
 
 .range-bounds {
@@ -248,6 +251,7 @@ input[type="range"] {
   font-size: 0.74rem;
   color: var(--muted);
   direction: ltr;
+  unicode-bidi: isolate;
   margin-top: 2px;
 }
 
@@ -670,23 +674,23 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
           <span>الاستمرارية / جذر الوحدة (<span class="ltr">ρ</span>)</span>
           <span class="control-val" id="l9RhoVal">1.00</span>
         </div>
-        <input type="range" id="l9Rho" min="0.2" max="1.0" step="0.05" value="1.0">
-        <div class="range-bounds"><span>0.20 (مستقرة)</span><span>0.60</span><span>1.00 (سير عشوائي)</span></div>
+        <input type="range" dir="ltr" id="l9Rho" min="0.2" max="1.0" step="0.05" value="1.0">
+        <div class="range-bounds"><span>0.20 <bdi dir="rtl">(مستقرة)</bdi></span><span>0.60</span><span>1.00 <bdi dir="rtl">(سير عشوائي)</bdi></span></div>
       </div>
       <div class="control-group">
         <div class="control-label">
           <span>قوة تصحيح الخطأ والترابط (<span class="ltr">λ</span>)</span>
           <span class="control-val" id="l9LamVal">0.00</span>
         </div>
-        <input type="range" id="l9Lam" min="0.0" max="0.6" step="0.05" value="0.0">
-        <div class="range-bounds"><span>0.00 (لا علاقة)</span><span>0.30</span><span>0.60 (تكامل قوي)</span></div>
+        <input type="range" dir="ltr" id="l9Lam" min="0.0" max="0.6" step="0.05" value="0.0">
+        <div class="range-bounds"><span>0.00 <bdi dir="rtl">(لا علاقة)</bdi></span><span>0.30</span><span>0.60 <bdi dir="rtl">(تكامل قوي)</bdi></span></div>
       </div>
       <div class="control-group">
         <div class="control-label">
           <span>معدل الاتجاه العام (<span class="ltr">Drift</span>)</span>
           <span class="control-val" id="l9DrVal">0.20</span>
         </div>
-        <input type="range" id="l9Dr" min="0.0" max="0.5" step="0.05" value="0.20">
+        <input type="range" dir="ltr" id="l9Dr" min="0.0" max="0.5" step="0.05" value="0.20">
         <div class="range-bounds"><span>0.00</span><span>0.25</span><span>0.50</span></div>
       </div>
       <div class="btn-row">
@@ -770,7 +774,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
       <p>تم اختبار توليد السير العشوائي المستقل (λ=0, ρ=1) مقارنةً بنموذج التكامل المشترك وتصحيح الخطأ (λ&gt;0)، والتحقق من عمل تنبيه R² &gt; DW ورسم البواقي بصورة صحيحة.</p>
 
       <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
-      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الإصدار: <strong>1.1</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
       <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
     </div>
   </details>

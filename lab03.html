@@ -186,13 +186,14 @@ a:hover { text-decoration: underline; }
 
 .grid-2 {
   display: grid;
-  grid-template-columns: 325px 1fr;
+  grid-template-columns: 325px minmax(0, 1fr);
   gap: 18px;
   align-items: start;
 }
+.grid-2 > *, .charts-2 > * { min-width: 0; }
 .charts-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -240,6 +241,8 @@ input[type="range"] {
   accent-color: var(--blue);
   cursor: pointer;
   height: 6px;
+  direction: ltr;
+  display: block;
 }
 
 .range-bounds {
@@ -248,6 +251,7 @@ input[type="range"] {
   font-size: 0.74rem;
   color: var(--muted);
   direction: ltr;
+  unicode-bidi: isolate;
   margin-top: 2px;
 }
 
@@ -670,7 +674,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
           <span>حجم العينة (<span class="ltr">n</span> قطعة أرض)</span>
           <span class="control-val" id="l3NVal">20</span>
         </div>
-        <input type="range" id="l3N" min="7" max="100" step="1" value="20">
+        <input type="range" dir="ltr" id="l3N" min="7" max="100" step="1" value="20">
         <div class="range-bounds"><span>7</span><span>50</span><span>100</span></div>
       </div>
       <div class="control-group">
@@ -678,7 +682,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
           <span>الانحراف المعياري للخطأ (<span class="ltr">σ</span>)</span>
           <span class="control-val" id="l3SVal">0.45</span>
         </div>
-        <input type="range" id="l3S" min="0.1" max="1.5" step="0.05" value="0.45">
+        <input type="range" dir="ltr" id="l3S" min="0.1" max="1.5" step="0.05" value="0.45">
         <div class="range-bounds"><span>0.10</span><span>0.80</span><span>1.50</span></div>
       </div>
       <div class="control-group">
@@ -686,7 +690,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
           <span>مدى تشتت السماد (<span class="ltr">X</span>)</span>
           <span class="control-val" id="l3XVal">متوسط</span>
         </div>
-        <input type="range" id="l3X" min="1" max="3" step="1" value="2">
+        <input type="range" dir="ltr" id="l3X" min="1" max="3" step="1" value="2">
         <div class="range-bounds"><span>ضيق</span><span>متوسط</span><span>واسع</span></div>
       </div>
       <label class="toggle-row">
@@ -776,7 +780,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
       <p>تم التحقق من مطابقة معادلة المجتمع لقيم مثال الوقف الزراعي في الفصل الثالث، ومن أن خط OLS يمر هندسياً بنقطة الوسط الحسابي للعينة، ومراعاة إخفاء مربعات البواقي عند تجاوز العينة 40 مشاهدة للحفاظ على وضوح الرسم.</p>
 
       <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
-      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الإصدار: <strong>1.1</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
       <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
     </div>
   </details>
