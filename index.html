@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبرات المحاكاة القياسية التفاعلية | كتاب الاقتصاد القياسي</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #1B365D;
+  --navy-dark: #122643;
+  --blue: #1E40AF;
+  --blue-soft: #EAF3FB;
+  --blue-border: #1A73E8;
+  --green: #2E7D32;
+  --green-soft: #EDF7ED;
+  --green-border: #43A047;
+  --orange: #E65100;
+  --orange-soft: #FFF4E5;
+  --red: #B91C1C;
+  --red-soft: #FEF2F2;
+  --bg: #F4F6F9;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #CBD5E1;
+  --zebra: #F8FAFC;
+  --shadow: 0 2px 10px rgba(27, 54, 93, 0.08);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--blue) 100%);
+  color: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group { display: flex; flex-direction: column; gap: 2px; }
+.brand-kicker {
+  font-size: 0.79rem;
+  color: #BFDBFE;
+  font-weight: 500;
+}
+.brand-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand-sub {
+  font-size: 0.85rem;
+  color: #E2E8F0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: background 0.15s ease;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.24); text-decoration: none; }
+.nav-btn.disabled { opacity: 0.42; pointer-events: none; }
+
+.container {
+  max-width: 1140px;
+  margin: 22px auto 34px;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intro-banner {
+  background: var(--blue-soft);
+  border-right: 4px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+  color: #1E3A5F;
+}
+.intro-banner strong { color: var(--navy); }
+
+.eq-chip {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--navy-dark);
+  margin-inline-start: 6px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.tab-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tab-btn:hover:not(.active) { background: #E2E8F0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.charts-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .charts-2 { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.08rem; }
+}
+
+.controls-panel {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.control-group { margin-bottom: 16px; }
+.control-group:last-of-type { margin-bottom: 12px; }
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.control-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 6px;
+}
+
+.range-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted);
+  direction: ltr;
+  margin-top: 2px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+  flex: 1 1 auto;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--blue); }
+.btn-secondary { background: #E2E8F0; color: var(--navy); }
+.btn-secondary:hover { background: #CBD5E1; }
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.seg-btn {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.kpi.green { border-top-color: var(--green); }
+.kpi.orange { border-top-color: var(--orange); }
+.kpi.red { border-top-color: var(--red); }
+.kpi-label {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.kpi-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+}
+
+table.results-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: #fff;
+  min-width: 560px;
+}
+table.results-table th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 7px;
+  border-bottom: 2px solid var(--navy-dark);
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table tbody tr:nth-child(even) td {
+  background: var(--zebra);
+}
+table.results-table td.param-name {
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy);
+}
+table.results-table td.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+table.results-table tr.summary-row td {
+  background: #F1F5F9 !important;
+  font-weight: 700;
+  border-top: 2px solid #94A3B8;
+}
+
+.bias-good { color: var(--green); }
+.bias-warn { color: var(--orange); }
+.bias-bad { color: var(--red); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-start: 4px;
+}
+.badge-green { background: #DCFCE7; color: #166534; }
+.badge-orange { background: #FFEDD5; color: #9A3412; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+
+.alert-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.89rem;
+  margin-bottom: 12px;
+  border-right: 4px solid var(--green);
+  background: var(--green-soft);
+  color: #1B4332;
+}
+.alert-box.warn {
+  border-right-color: var(--orange);
+  background: var(--orange-soft);
+  color: #7C2D12;
+}
+.alert-box.danger {
+  border-right-color: var(--red);
+  background: var(--red-soft);
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.chart-box {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 10px 6px;
+  margin-bottom: 12px;
+}
+.chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  direction: ltr;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) { .tasks-grid { grid-template-columns: 1fr; } }
+
+.task-card {
+  background: var(--green-soft);
+  border: 1px solid #BBF7D0;
+  border-right: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.task-card h4 { color: var(--green); font-size: 0.92rem; margin-bottom: 4px; }
+
+.note-box {
+  background: var(--orange-soft);
+  border: 1px solid #FED7AA;
+  border-right: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.89rem;
+  color: #7C2D12;
+  margin-top: 12px;
+}
+
+details.disclosure {
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  overflow: hidden;
+}
+details.disclosure summary {
+  cursor: pointer;
+  padding: 13px 18px;
+  background: #F1F5F9;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::after {
+  content: '▾';
+  font-size: 1rem;
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+details.disclosure[open] summary::after { transform: rotate(180deg); }
+.disclosure-body {
+  padding: 16px 20px;
+  font-size: 0.89rem;
+  border-top: 1px solid #E2E8F0;
+}
+.disclosure-body h4 { color: var(--navy); margin: 12px 0 6px; font-size: 0.92rem; }
+.disclosure-body h4:first-child { margin-top: 0; }
+.prompt-pre {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--navy); color: #fff; }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+
+.page-footer {
+  max-width: 1140px;
+  margin: 0 auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Index page */
+.search-bar {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+}
+.search-bar:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  padding-right: 12px;
+  border-right: 4px solid var(--blue);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.lab-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid var(--green);
+  border-radius: 11px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.lab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,54,93,0.12); }
+.lab-card-num { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.lab-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 6px; }
+.lab-card-desc { font-size: 0.85rem; color: #475569; line-height: 1.65; }
+.lab-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lab-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.lab-card-link:hover { background: var(--blue); text-decoration: none; }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+}
+.hero-stat b { display: block; font-size: 1.25rem; color: #fff; }
+.hero-stat span { font-size: 0.8rem; color: #DBEAFE; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner" style="display:block;">
+    <div class="brand-group">
+      <div class="brand-kicker">بالشراكة مع جمعية الاقتصاد الاجتماعي — المنصة المرافقة للكتاب</div>
+      <div class="brand-title" style="font-size:1.5rem;">مختبرات المحاكاة القياسية التفاعلية لكتاب «الاقتصاد القياسي»</div>
+      <div class="brand-sub">أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا &nbsp;|&nbsp; التحديث والتطوير: د. محمد بن إبراهيم السحيباني</div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>12</b><span>مختبراً تفاعلياً (لكل فصل مختبر)</span></div>
+      <div class="hero-stat"><b>100%</b><span>تعمل مباشرةً في المتصفح دون تثبيت</span></div>
+      <div class="hero-stat"><b>RTL</b><span>متوافقة مع الجوال والحاسوب ورموز QR</span></div>
+      <div class="hero-stat"><b>مفتوح</b><span>أمر التوليد والإفصاح أسفل كل مختبر</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro-banner">
+    <strong>كيف تستفيد من هذه المختبرات؟</strong> اختر مختبر الفصل أدناه (أو امسح رمز <strong>QR</strong> في النسخة المطبوعة من الكتاب)، ثم حرّك <strong>أشرطة التحكم</strong> ونفّذ مهمتَي «جرّب ولاحظ» لترى القواعد القياسية تتشكّل أمام عينيك. جميع التطبيقات مستلهمة من قضايا <strong>الاقتصاد الاجتماعي</strong> (الأوقاف، الزكاة، التعاونيات، التمويل الأصغر، والقطاع غير الربحي).
+  </div>
+
+  <input type="search" id="labSearch" class="search-bar" placeholder="ابحث عن فصل أو موضوع (مثلاً: كوب-دوغلاس، التكامل المشترك، هوسمان، Lasso)...">
+
+  <section class="sec-block">
+    <h2 class="section-heading">القسم الأول: الأسس المنهجية ونموذج الانحدار الخطي الكلاسيكي</h2>
+    <div class="lab-grid">
+        <article class="lab-card" data-search="الفصل الأول جودة البيانات ومبدأ غيغو (GIGO) أثر أخطاء القياس والقيم الشاذة في العلاقة بين إنفاق القطاع غير الربحي والناتج غير النفطي. Y = 850 + 1.45 S + u القطاع غير الربحي">
+          <div>
+            <div class="lab-card-num">الفصل الأول</div>
+            <div class="lab-card-title">جودة البيانات ومبدأ غيغو (GIGO)</div>
+            <p class="lab-card-desc">أثر أخطاء القياس والقيم الشاذة في العلاقة بين إنفاق القطاع غير الربحي والناتج غير النفطي.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Y = 850 + 1.45 S + u</span><span class="badge badge-blue">القطاع غير الربحي</span></div>
+          </div>
+          <a class="lab-card-link" href="lab01.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الثاني العشوائية الإحصائية والارتباط مقابل السببية ولادة التوزيع الطبيعي لحدّ الخطأ (1,000 أسرة مستفيدة من الدعم) وفخ العامل الثالث المشترك. نظرية النهاية المركزية السببية">
+          <div>
+            <div class="lab-card-num">الفصل الثاني</div>
+            <div class="lab-card-title">العشوائية الإحصائية والارتباط مقابل السببية</div>
+            <p class="lab-card-desc">ولادة التوزيع الطبيعي لحدّ الخطأ (1,000 أسرة مستفيدة من الدعم) وفخ العامل الثالث المشترك.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">نظرية النهاية المركزية</span><span class="badge badge-blue">السببية</span></div>
+          </div>
+          <a class="lab-card-link" href="lab02.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الثالث نموذج الانحدار الخطي البسيط (OLS) سحب عينات متكررة من أراضي وقف زراعي مُعاد تأهيله (السماد والمحصول) ومفاتيح دقة الميل. Yᵢ = 3.286 + 0.068 Xᵢ + uᵢ أوقاف زراعية">
+          <div>
+            <div class="lab-card-num">الفصل الثالث</div>
+            <div class="lab-card-title">نموذج الانحدار الخطي البسيط (OLS)</div>
+            <p class="lab-card-desc">سحب عينات متكررة من أراضي وقف زراعي مُعاد تأهيله (السماد والمحصول) ومفاتيح دقة الميل.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Yᵢ = 3.286 + 0.068 Xᵢ + uᵢ</span><span class="badge badge-blue">أوقاف زراعية</span></div>
+          </div>
+          <a class="lab-card-link" href="lab03.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الرابع الانحدار المتعدد والمتغير المحذوف والصوري الطلب على التمويل العقاري السكني المدعوم: أثر الارتباط بين المتغيرات وحالة التعامد. OVB متغير صوري">
+          <div>
+            <div class="lab-card-num">الفصل الرابع</div>
+            <div class="lab-card-title">الانحدار المتعدد والمتغير المحذوف والصوري</div>
+            <p class="lab-card-desc">الطلب على التمويل العقاري السكني المدعوم: أثر الارتباط بين المتغيرات وحالة التعامد.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">OVB</span><span class="badge badge-blue">متغير صوري</span></div>
+          </div>
+          <a class="lab-card-link" href="lab04.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الخامس فترات الثقة وحزام التنبؤ تغطية 20 فترة ثقة واختبار ادّعاء شركة السماد مقابل قطعة أرض وقفية واحدة عند X₀ = 55. 90% / 95% / 99% حزام التنبؤ">
+          <div>
+            <div class="lab-card-num">الفصل الخامس</div>
+            <div class="lab-card-title">فترات الثقة وحزام التنبؤ</div>
+            <p class="lab-card-desc">تغطية 20 فترة ثقة واختبار ادّعاء شركة السماد مقابل قطعة أرض وقفية واحدة عند X₀ = 55.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">90% / 95% / 99%</span><span class="badge badge-blue">حزام التنبؤ</span></div>
+          </div>
+          <a class="lab-card-link" href="lab05.html">فتح المختبر التفاعلي ←</a>
+        </article></div>
+  </section>
+
+  <section class="sec-block">
+    <h2 class="section-heading">القسم الثاني: تشخيص المشكلات القياسية وتطبيقات الاقتصاد الجزئي</h2>
+    <div class="lab-grid">
+        <article class="lab-card" data-search="الفصل السادس عدم تجانس التباين والارتباط الذاتي تشخيص 60 صندوقاً وقفياً و60 فترة إنفاق اجتماعي ومقارنة SE العادية بـ White وNewey-West. White HC1 Newey-West HAC">
+          <div>
+            <div class="lab-card-num">الفصل السادس</div>
+            <div class="lab-card-title">عدم تجانس التباين والارتباط الذاتي</div>
+            <p class="lab-card-desc">تشخيص 60 صندوقاً وقفياً و60 فترة إنفاق اجتماعي ومقارنة SE العادية بـ White وNewey-West.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">White HC1</span><span class="badge badge-blue">Newey-West HAC</span></div>
+          </div>
+          <a class="lab-card-link" href="lab06.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل السابع منحنى إنجل وقانون إنجل واستهداف الدعم مسح 150 أسرة حضرية وريفية: اختبار قانون إنجل وأثر حذف حجم الأسرة على خطوط الكفاية. Engel Law خطوط الكفاية">
+          <div>
+            <div class="lab-card-num">الفصل السابع</div>
+            <div class="lab-card-title">منحنى إنجل وقانون إنجل واستهداف الدعم</div>
+            <p class="lab-card-desc">مسح 150 أسرة حضرية وريفية: اختبار قانون إنجل وأثر حذف حجم الأسرة على خطوط الكفاية.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Engel Law</span><span class="badge badge-blue">خطوط الكفاية</span></div>
+          </div>
+          <a class="lab-card-link" href="lab07.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الثامن دالة إنتاج كوب-دوغلاس والبطالة المقنعة 80 مزرعة وتعاونية زراعية وقفية عبر 20 سنة: البطالة المقنعة وغلة الحجم وإهمال الزمن t. Cobb-Douglas TFP">
+          <div>
+            <div class="lab-card-num">الفصل الثامن</div>
+            <div class="lab-card-title">دالة إنتاج كوب-دوغلاس والبطالة المقنعة</div>
+            <p class="lab-card-desc">80 مزرعة وتعاونية زراعية وقفية عبر 20 سنة: البطالة المقنعة وغلة الحجم وإهمال الزمن t.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Cobb-Douglas</span><span class="badge badge-blue">TFP</span></div>
+          </div>
+          <a class="lab-card-link" href="lab08.html">فتح المختبر التفاعلي ←</a>
+        </article></div>
+  </section>
+
+  <section class="sec-block">
+    <h2 class="section-heading">القسم الثالث: السلاسل الزمنية والبيانات الطولية والنماذج الكلية والذكاء الاصطناعي</h2>
+    <div class="lab-grid">
+        <article class="lab-card" data-search="الفصل التاسع السلاسل الزمنية والانحدار الزائف والتكامل المشترك التحويلات الأسرية والإنفاق الاجتماعي وتعافي الاستهلاك: قاعدة R² &gt; DW وتصحيح الخطأ. Random Walk ECM">
+          <div>
+            <div class="lab-card-num">الفصل التاسع</div>
+            <div class="lab-card-title">السلاسل الزمنية والانحدار الزائف والتكامل المشترك</div>
+            <p class="lab-card-desc">التحويلات الأسرية والإنفاق الاجتماعي وتعافي الاستهلاك: قاعدة R² &gt; DW وتصحيح الخطأ.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Random Walk</span><span class="badge badge-blue">ECM</span></div>
+          </div>
+          <a class="lab-card-link" href="lab09.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل العاشر البيانات الطولية (Pooled OLS مقابل FE) 20 جمعية وتعاونية غير ربحية عبر 10 سنوات: عزل جودة الحوكمة ورأس المال الاجتماعي الخفي. Panel Data Fixed Effects">
+          <div>
+            <div class="lab-card-num">الفصل العاشر</div>
+            <div class="lab-card-title">البيانات الطولية (Pooled OLS مقابل FE)</div>
+            <p class="lab-card-desc">20 جمعية وتعاونية غير ربحية عبر 10 سنوات: عزل جودة الحوكمة ورأس المال الاجتماعي الخفي.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Panel Data</span><span class="badge badge-blue">Fixed Effects</span></div>
+          </div>
+          <a class="lab-card-link" href="lab10.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الحادي عشر المعادلات الآنية والمضاعفات الحركية إثبات تحيز هافلمو (OLS مقابل 2SLS) ومضاعفات النموذج الرباعي في اقتصاد يتعافى. 2SLS مضاعفات حركية">
+          <div>
+            <div class="lab-card-num">الفصل الحادي عشر</div>
+            <div class="lab-card-title">المعادلات الآنية والمضاعفات الحركية</div>
+            <p class="lab-card-desc">إثبات تحيز هافلمو (OLS مقابل 2SLS) ومضاعفات النموذج الرباعي في اقتصاد يتعافى.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">2SLS</span><span class="badge badge-blue">مضاعفات حركية</span></div>
+          </div>
+          <a class="lab-card-link" href="lab11.html">فتح المختبر التفاعلي ←</a>
+        </article>
+
+        <article class="lab-card" data-search="الفصل الثاني عشر الإفراط في التوفيق و Ridge / Lasso الاستهداف الذكي للأسر المستحقة للزكاة: 35 تدريب و25 اختبار ومنحنى MSE على شكل U. Overfitting Lasso / Ridge">
+          <div>
+            <div class="lab-card-num">الفصل الثاني عشر</div>
+            <div class="lab-card-title">الإفراط في التوفيق و Ridge / Lasso</div>
+            <p class="lab-card-desc">الاستهداف الذكي للأسر المستحقة للزكاة: 35 تدريب و25 اختبار ومنحنى MSE على شكل U.</p>
+            <div class="lab-card-meta"><span class="badge badge-blue">Overfitting</span><span class="badge badge-blue">Lasso / Ridge</span></div>
+          </div>
+          <a class="lab-card-link" href="lab12.html">فتح المختبر التفاعلي ←</a>
+        </article></div>
+  </section>
+
+  <details class="disclosure">
+    <summary>الإفصاح المنهجي والترخيص وحول استخدام الذكاء الاصطناعي</summary>
+    <div class="disclosure-body">
+      <h4>منهجية البناء والتحقق</h4>
+      <p>صُمّمت هذه المختبرات بمساعدة أدوات الذكاء الاصطناعي التوليدي ثم خضعت للمراجعة الرياضية والتربوية والبصرية البشرية لضمان دقة المعادلات الإحصائية وملاءمة الأمثلة لسياق الاقتصاد الاجتماعي. يحتوي ذيل كل مختبر على قسم مطوي يعرض <strong>أمر التوليد الأصلي</strong> مع زر نسخ لمن يرغب في التعلّم أو تطوير محاكاة خاصة به.</p>
+      <h4>الخصوصية والعمل دون اتصال</h4>
+      <p>تعمل جميع صفحات المختبرات كملفات HTML مستقلة داخل متصفح المستخدم محلياً بالكامل دون إرسال أي بيانات إلى أي خادم خارجي، ودون الحاجة إلى مكتبات JavaScript خارجية.</p>
+      <h4>الإصدار والترخيص</h4>
+      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل).</p>
+    </div>
+  </details>
+</main>
+
+<footer class="page-footer">
+  مشروع كتاب «الاقتصاد القياسي» — أ.د. محمد أنس بن مصطفى الزرقا ود. محمد بن إبراهيم السحيباني | جميع المختبرات جاهزة للنشر عبر GitHub Pages.
+</footer>
+
+<script>
+document.getElementById('labSearch').addEventListener('input', function() {
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll('.lab-card').forEach(function(card) {
+    var hay = (card.getAttribute('data-search') || '').toLowerCase();
+    card.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
+  });
+  document.querySelectorAll('.sec-block').forEach(function(sec) {
+    var vis = false;
+    sec.querySelectorAll('.lab-card').forEach(function(c) {
+      if (c.style.display !== 'none') vis = true;
+    });
+    sec.style.display = vis ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

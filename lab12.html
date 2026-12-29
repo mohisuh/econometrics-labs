@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الثاني عشر: الإفراط في التوفيق والانحدار المنتظم (Ridge / Lasso) | مختبرات الاقتصاد القياسي</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #1B365D;
+  --navy-dark: #122643;
+  --blue: #1E40AF;
+  --blue-soft: #EAF3FB;
+  --blue-border: #1A73E8;
+  --green: #2E7D32;
+  --green-soft: #EDF7ED;
+  --green-border: #43A047;
+  --orange: #E65100;
+  --orange-soft: #FFF4E5;
+  --red: #B91C1C;
+  --red-soft: #FEF2F2;
+  --bg: #F4F6F9;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #CBD5E1;
+  --zebra: #F8FAFC;
+  --shadow: 0 2px 10px rgba(27, 54, 93, 0.08);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--blue) 100%);
+  color: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group { display: flex; flex-direction: column; gap: 2px; }
+.brand-kicker {
+  font-size: 0.79rem;
+  color: #BFDBFE;
+  font-weight: 500;
+}
+.brand-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand-sub {
+  font-size: 0.85rem;
+  color: #E2E8F0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: background 0.15s ease;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.24); text-decoration: none; }
+.nav-btn.disabled { opacity: 0.42; pointer-events: none; }
+
+.container {
+  max-width: 1140px;
+  margin: 22px auto 34px;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intro-banner {
+  background: var(--blue-soft);
+  border-right: 4px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+  color: #1E3A5F;
+}
+.intro-banner strong { color: var(--navy); }
+
+.eq-chip {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--navy-dark);
+  margin-inline-start: 6px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.tab-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tab-btn:hover:not(.active) { background: #E2E8F0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.charts-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .charts-2 { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.08rem; }
+}
+
+.controls-panel {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.control-group { margin-bottom: 16px; }
+.control-group:last-of-type { margin-bottom: 12px; }
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.control-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 6px;
+}
+
+.range-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted);
+  direction: ltr;
+  margin-top: 2px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+  flex: 1 1 auto;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--blue); }
+.btn-secondary { background: #E2E8F0; color: var(--navy); }
+.btn-secondary:hover { background: #CBD5E1; }
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.seg-btn {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.kpi.green { border-top-color: var(--green); }
+.kpi.orange { border-top-color: var(--orange); }
+.kpi.red { border-top-color: var(--red); }
+.kpi-label {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.kpi-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+}
+
+table.results-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: #fff;
+  min-width: 560px;
+}
+table.results-table th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 7px;
+  border-bottom: 2px solid var(--navy-dark);
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table tbody tr:nth-child(even) td {
+  background: var(--zebra);
+}
+table.results-table td.param-name {
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy);
+}
+table.results-table td.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+table.results-table tr.summary-row td {
+  background: #F1F5F9 !important;
+  font-weight: 700;
+  border-top: 2px solid #94A3B8;
+}
+
+.bias-good { color: var(--green); }
+.bias-warn { color: var(--orange); }
+.bias-bad { color: var(--red); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-start: 4px;
+}
+.badge-green { background: #DCFCE7; color: #166534; }
+.badge-orange { background: #FFEDD5; color: #9A3412; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+
+.alert-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.89rem;
+  margin-bottom: 12px;
+  border-right: 4px solid var(--green);
+  background: var(--green-soft);
+  color: #1B4332;
+}
+.alert-box.warn {
+  border-right-color: var(--orange);
+  background: var(--orange-soft);
+  color: #7C2D12;
+}
+.alert-box.danger {
+  border-right-color: var(--red);
+  background: var(--red-soft);
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.chart-box {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 10px 6px;
+  margin-bottom: 12px;
+}
+.chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  direction: ltr;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) { .tasks-grid { grid-template-columns: 1fr; } }
+
+.task-card {
+  background: var(--green-soft);
+  border: 1px solid #BBF7D0;
+  border-right: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.task-card h4 { color: var(--green); font-size: 0.92rem; margin-bottom: 4px; }
+
+.note-box {
+  background: var(--orange-soft);
+  border: 1px solid #FED7AA;
+  border-right: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.89rem;
+  color: #7C2D12;
+  margin-top: 12px;
+}
+
+details.disclosure {
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  overflow: hidden;
+}
+details.disclosure summary {
+  cursor: pointer;
+  padding: 13px 18px;
+  background: #F1F5F9;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::after {
+  content: '▾';
+  font-size: 1rem;
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+details.disclosure[open] summary::after { transform: rotate(180deg); }
+.disclosure-body {
+  padding: 16px 20px;
+  font-size: 0.89rem;
+  border-top: 1px solid #E2E8F0;
+}
+.disclosure-body h4 { color: var(--navy); margin: 12px 0 6px; font-size: 0.92rem; }
+.disclosure-body h4:first-child { margin-top: 0; }
+.prompt-pre {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--navy); color: #fff; }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+
+.page-footer {
+  max-width: 1140px;
+  margin: 0 auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Index page */
+.search-bar {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+}
+.search-bar:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  padding-right: 12px;
+  border-right: 4px solid var(--blue);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.lab-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid var(--green);
+  border-radius: 11px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.lab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,54,93,0.12); }
+.lab-card-num { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.lab-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 6px; }
+.lab-card-desc { font-size: 0.85rem; color: #475569; line-height: 1.65; }
+.lab-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lab-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.lab-card-link:hover { background: var(--blue); text-decoration: none; }
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <div class="brand-kicker">كتاب الاقتصاد القياسي — مختبرات المحاكاة القياسية التفاعلية</div>
+      <div class="brand-title">الفصل الثاني عشر: الإفراط في التوفيق والانحدار المنتظم (Ridge / Lasso)</div>
+      <div class="brand-sub">تطبيق في الاقتصاد الاجتماعي: نموذج استهداف ذكي للأسر المستحقة للزكاة والدعم</div>
+    </div>
+    <nav class="nav-links" aria-label="التنقل بين المختبرات">
+      <a class="nav-btn" href="index.html">⌂ الفهرس</a>
+      <a class="nav-btn" href="lab11.html">الفصل السابق ←</a>
+      <a class="nav-btn disabled" href="#">→ الفصل التالي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro-banner">
+    <strong>فكرة المختبر:</strong> لفهم مشكلة <strong>الإفراط في التوفيق (Overfitting)</strong> والفرق بين الأداء داخل مسح التدريب وخارجه، يتيح لك هذا المختبر محاكاة نموذج استهداف ذكي لـ 60 أسرة (35 تدريب، 25 اختبار) وتجربة عقوبتَي <strong>Ridge</strong> و<strong>Lasso</strong>. <span class="eq-chip">Y = 2 + 1.5 X − 0.3 X² + u</span>
+  </div>
+
+  
+<section class="card">
+  <div class="card-title">محاكاة الإفراط في التوفيق (Overfitting) والانحدار المنتظم (Ridge / Lasso)</div>
+  <div class="grid-2">
+    <div class="controls-panel">
+      <div class="seg-group">
+        <button type="button" class="seg-btn active" id="l12ModeRidge">Ridge (عقوبة L2)</button>
+        <button type="button" class="seg-btn" id="l12ModeLasso">Lasso (عقوبة L1)</button>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>درجة تعقيد النموذج (عدد المتغيرات)</span>
+          <span class="control-val" id="l12DegVal">2</span>
+        </div>
+        <input type="range" id="l12Deg" min="1" max="12" step="1" value="2">
+        <div class="range-bounds"><span>1</span><span>6</span><span>12</span></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>مستوى الضوضاء (<span class="ltr">σ_u</span>)</span>
+          <span class="control-val" id="l12SigVal">0.90</span>
+        </div>
+        <input type="range" id="l12Sig" min="0.2" max="2.5" step="0.1" value="0.9">
+        <div class="range-bounds"><span>0.2</span><span>1.3</span><span>2.5</span></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>معامل العقوبة المنتظمة (<span class="ltr">λ</span>)</span>
+          <span class="control-val" id="l12LamVal">0.0</span>
+        </div>
+        <input type="range" id="l12Lam" min="0" max="5" step="0.1" value="0">
+        <div class="range-bounds"><span>0.0 (بدون عقوبة)</span><span>2.5</span><span>5.0</span></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="l12Resample">توليد مسح جديد (60 أسرة)</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="l12Alert" class="alert-box">توازن ممتاز بين التدريب والاختبار عند التعقيد الملائم للنموذج.</div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <colgroup>
+            <col style="width:18%">
+            <col style="width:19%">
+            <col style="width:19%">
+            <col style="width:18%">
+            <col style="width:26%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>R² مسح التدريب</th>
+              <th>MSE التدريب (35 أسرة)</th>
+              <th>MSE الاختبار (25 أسرة)</th>
+              <th>معاملات غير صفرية</th>
+              <th>تشخيص التوفيق</th>
+            </tr>
+          </thead>
+          <tbody id="l12Table"></tbody>
+        </table>
+      </div>
+      <div class="charts-2">
+        <div class="chart-box">
+          <div class="chart-title">المنحنى الملائم لنقاط التدريب والاختبار</div>
+          <svg id="l12Chart1" class="chart-svg" viewBox="0 0 420 260"></svg>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#1E40AF;"></span> تدريب (35)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#E65100;"></span> اختبار (25)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#2E7D32;"></span> الحقيقي</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C;"></span> الملائم</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">منحنى MSE عبر الدرجات (1–12): راقب شكل حرف U</div>
+          <svg id="l12Chart2" class="chart-svg" viewBox="0 0 420 260"></svg>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#1E40AF;"></span> MSE التدريب</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C;"></span> MSE الاختبار</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="card">
+    <div class="card-title">جرّب ولاحظ (مهام الطالب في المختبر)</div>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <h4>التجربة الأولى: فخ R² والإفراط في التوفيق</h4>
+        <p>أبقِ شريط معامل العقوبة λ = 0.0، وارفع شريط التعقيد من 2 إلى 10 (حشو متغيرات استبيان غير ضرورية)؛ وراقب ارتفاع R² في مسح التدريب نحو 1.0 بينما ينفجر MSE في مسح الاختبار!</p>
+      </div>
+      <div class="task-card">
+        <h4>التجربة الثانية: إنقاذ الانحدار المنتظم</h4>
+        <p>أبقِ التعقيد عند 9، ثم ارفع شريط العقوبة λ تدريجياً وجرّب التبديل بين Ridge و Lasso؛ ولاحظ كبح التذبذب وتصفير المعاملات غير المهمة في Lasso وانخفاض MSE الاختبار.</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>تنبيه نقدي (حدود المحاكاة):</strong> إضافة العقوبة λ تُدخل قدراً مقصوداً من التحيز في المعاملات المقدّرة مقابل خفض تباينها لتحسين التنبؤ (Ŷ)؛ ولذلك لا تُستخدم معاملات Lasso مباشرةً لاختبار الفرضيات السببية دون تعديلات متقدمة مثل Double/Debiased ML.
+    </div>
+    <p style="margin-top:10px; font-size:0.84rem; color:#475569;"><em>للتطبيق البرمجي العملي لدورة العمل القياسية الحديثة، وتنفيذ نماذج Lasso و Logit الأساسية في MATLAB و EViews، يُرجى الرجوع إلى الفصل الثاني عشر في الدليلين البرمجيين المرافقين للكتاب.</em></p>
+  </section>
+
+  <details class="disclosure">
+    <summary>حول هذا المختبر (أمر التوليد والإفصاح المنهجي والترخيص)</summary>
+    <div class="disclosure-body">
+      <h4>1. أمر التوليد الأصلي بالذكاء الاصطناعي (للشفافية والإثراء الاختياري)</h4>
+      <pre class="prompt-pre" id="genPrompt">أنشئ لي صفحة ويب تفاعلية (ملف HTML واحد يعمل مباشرةً في المتصفح) لمحاكاة قياسية تفاعلية لنموذج استهداف ذكي للأسر المستحقة للزكاة والدعم الاجتماعي توضّح مشكلة الإفراط في التوفيق (Overfitting) وتأثير الانحدار المنتظم (Ridge/Lasso). ولّد 60 أسرة (35 تدريب و25 اختبار) من Y = 2 + 1.5 X - 0.3 X² + u مع 3 أشرطة تحكم (Sliders): درجة التعقيد (1 إلى 12)، مستوى الضوضاء σ_u، ومعامل العقوبة λ (0 إلى 5)، وجدول ثابت العرض (table-layout: fixed) يعرض R² تدريب وMSE تدريب واختبار، ورسمين بيانيين للمنحنى الملائم ومنحنى MSE على شكل حرف U.</pre>
+      <button type="button" class="copy-btn" onclick="copyPromptText(this, 'genPrompt')">نسخ الأمر</button>
+
+      <h4>2. بيان التحقق والمراجعة البشرية</h4>
+      <p>تم تنفيذ معياريّة المتغيرات (Standardization) على عينة التدريب فقط (train-only scaling) منعاً لتسرّب البيانات (Data Leakage)، وتطبيق حلول Ridge الجبرية وCoordinate Descent لـ Lasso محلياً دون أي مكتبات خارجية.</p>
+
+      <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
+      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="page-footer">
+  مشروع كتاب الاقتصاد القياسي — مختبر الفصل 12 | يعمل محلياً داخل المتصفح دون إرسال أي بيانات خارج جهازك.
+</footer>
+
+<script>
+
+function mulberry32(a) {
+  return function() {
+    var t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeNormal(rng) {
+  var spare = null;
+  return function(mu, sd) {
+    if (mu === undefined) mu = 0;
+    if (sd === undefined) sd = 1;
+    if (spare !== null) { var v = spare; spare = null; return mu + sd * v; }
+    var u, w, s;
+    do {
+      u = rng() * 2 - 1;
+      w = rng() * 2 - 1;
+      s = u * u + w * w;
+    } while (s >= 1 || s === 0);
+    var m = Math.sqrt(-2.0 * Math.log(s) / s);
+    spare = w * m;
+    return mu + sd * (u * m);
+  };
+}
+function fmt(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return n.toFixed(d);
+}
+function fmtSigned(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return (n > 0 ? '+' : '') + n.toFixed(d);
+}
+function mean(a) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) s += a[i];
+  return s / Math.max(1, a.length);
+}
+function sd(a, ddof) {
+  if (ddof === undefined) ddof = 1;
+  var m = mean(a), s = 0;
+  for (var i = 0; i < a.length; i++) { var d = a[i] - m; s += d * d; }
+  return Math.sqrt(s / Math.max(1, a.length - ddof));
+}
+function transpose(A) {
+  var m = A.length, n = A[0].length, R = [];
+  for (var j = 0; j < n; j++) {
+    R[j] = [];
+    for (var i = 0; i < m; i++) R[j][i] = A[i][j];
+  }
+  return R;
+}
+function matMul(A, B) {
+  var m = A.length, k = A[0].length, n = B[0].length, R = [];
+  for (var i = 0; i < m; i++) {
+    R[i] = [];
+    for (var j = 0; j < n; j++) {
+      var s = 0;
+      for (var p = 0; p < k; p++) s += A[i][p] * B[p][j];
+      R[i][j] = s;
+    }
+  }
+  return R;
+}
+function matInv(M) {
+  var n = M.length, A = [], I = [];
+  for (var i = 0; i < n; i++) {
+    A[i] = M[i].slice();
+    I[i] = [];
+    for (var j = 0; j < n; j++) I[i][j] = (i === j) ? 1 : 0;
+  }
+  for (var i = 0; i < n; i++) {
+    var maxR = i, maxV = Math.abs(A[i][i]);
+    for (var r = i + 1; r < n; r++) {
+      if (Math.abs(A[r][i]) > maxV) { maxV = Math.abs(A[r][i]); maxR = r; }
+    }
+    if (maxV < 1e-12) return null;
+    if (maxR !== i) {
+      var t = A[i]; A[i] = A[maxR]; A[maxR] = t;
+      t = I[i]; I[i] = I[maxR]; I[maxR] = t;
+    }
+    var piv = A[i][i];
+    for (var j = 0; j < n; j++) { A[i][j] /= piv; I[i][j] /= piv; }
+    for (var r = 0; r < n; r++) {
+      if (r === i) continue;
+      var f = A[r][i];
+      for (var j = 0; j < n; j++) {
+        A[r][j] -= f * A[i][j];
+        I[r][j] -= f * I[i][j];
+      }
+    }
+  }
+  return I;
+}
+function fitOLS(X, y) {
+  var n = X.length, k = X[0].length;
+  var Xt = transpose(X);
+  var XtX = matMul(Xt, X);
+  var XtXInv = matInv(XtX);
+  if (!XtXInv) return null;
+  var Xty = [];
+  for (var j = 0; j < k; j++) {
+    var s = 0;
+    for (var i = 0; i < n; i++) s += X[i][j] * y[i];
+    Xty[j] = [s];
+  }
+  var bMat = matMul(XtXInv, Xty);
+  var b = bMat.map(function(row){ return row[0]; });
+  var ym = mean(y), yhat = [], resid = [], sse = 0, tss = 0;
+  for (var i = 0; i < n; i++) {
+    var yh = 0;
+    for (var j = 0; j < k; j++) yh += X[i][j] * b[j];
+    yhat[i] = yh;
+    var e = y[i] - yh;
+    resid[i] = e;
+    sse += e * e;
+    var d = y[i] - ym;
+    tss += d * d;
+  }
+  var df = Math.max(1, n - k);
+  var s2 = sse / df;
+  var se = [], tstat = [];
+  for (var j = 0; j < k; j++) {
+    se[j] = Math.sqrt(Math.max(0, s2 * XtXInv[j][j]));
+    tstat[j] = se[j] > 0 ? b[j] / se[j] : 0;
+  }
+  var r2 = tss > 0 ? Math.max(0, 1 - sse / tss) : 0;
+  var adjR2 = n > k ? 1 - (1 - r2) * (n - 1) / df : r2;
+  var dwNum = 0;
+  for (var i = 1; i < n; i++) { var de = resid[i] - resid[i - 1]; dwNum += de * de; }
+  var dw = sse > 0 ? dwNum / sse : 2;
+  return { b: b, se: se, t: tstat, yhat: yhat, resid: resid, s2: s2, s: Math.sqrt(s2), sse: sse, tss: tss, r2: r2, adjR2: adjR2, dw: dw, XtXInv: XtXInv, df: df, n: n, k: k };
+}
+function whiteSE(X, resid, XtXInv) {
+  var n = X.length, k = X[0].length, meat = [];
+  for (var a = 0; a < k; a++) { meat[a] = []; for (var b = 0; b < k; b++) meat[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) meat[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, meat), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function neweyWestSE(X, resid, XtXInv, L) {
+  if (L === undefined) L = 4;
+  var n = X.length, k = X[0].length, S = [];
+  for (var a = 0; a < k; a++) { S[a] = []; for (var b = 0; b < k; b++) S[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) S[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  for (var lag = 1; lag <= L; lag++) {
+    var w = 1 - lag / (L + 1);
+    for (var i = lag; i < n; i++) {
+      var ee = resid[i] * resid[i - lag];
+      for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) {
+        S[a][b] += w * ee * (X[i][a] * X[i - lag][b] + X[i - lag][a] * X[i][b]);
+      }
+    }
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, S), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function erfApprox(x) {
+  var sign = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normalCDF(x) { return 0.5 * (1 + erfApprox(x / Math.SQRT2)); }
+function tCritTwoSided(confPct, df) {
+  var zMap = { 90: 1.6449, 95: 1.9600, 99: 2.5758 };
+  var z = zMap[confPct] || 1.9600;
+  var d = Math.max(1, df);
+  if (d === 1 && confPct === 95) return 12.7062;
+  if (d === 2 && confPct === 95) return 4.3027;
+  if (d === 3 && confPct === 95) return 3.1824;
+  if (d === 4 && confPct === 95) return 2.7764;
+  if (d === 5 && confPct === 95) return 2.5706;
+  if (d === 1 && confPct === 90) return 6.3138;
+  if (d === 2 && confPct === 90) return 2.9200;
+  if (d === 5 && confPct === 90) return 2.0150;
+  if (d === 1 && confPct === 99) return 63.6567;
+  if (d === 2 && confPct === 99) return 9.9248;
+  if (d === 5 && confPct === 99) return 4.0321;
+  var g1 = (z * z * z + z) / (4 * d);
+  var g2 = (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / (96 * d * d);
+  var g3 = (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * Math.pow(z, 3) - 15 * z) / (384 * d * d * d);
+  return z + g1 + g2 + g3;
+}
+function approxP(tVal, df) {
+  var t = Math.abs(tVal);
+  if (!isFinite(t)) return 0;
+  var d = Math.max(2, df);
+  var z = Math.sqrt((d - 0.6667) * Math.log(1 + (t * t) / d));
+  return Math.max(0, Math.min(1, 2 * (1 - normalCDF(z))));
+}
+function fmtP(p) { return p < 0.0001 ? '< 0.0001' : p.toFixed(4); }
+
+function svgEl(tag, attrs, parent) {
+  var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+function clearSvg(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function niceTicks(minV, maxV, count) {
+  if (count === undefined) count = 5;
+  if (!isFinite(minV) || !isFinite(maxV)) { minV = 0; maxV = 1; }
+  if (Math.abs(maxV - minV) < 1e-9) { minV -= 1; maxV += 1; }
+  var raw = (maxV - minV) / count;
+  var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  var norm = raw / mag;
+  var step = norm < 1.5 ? 1 * mag : norm < 3.5 ? 2 * mag : norm < 7.5 ? 5 * mag : 10 * mag;
+  var start = Math.floor(minV / step) * step;
+  var end = Math.ceil(maxV / step) * step;
+  var out = [];
+  for (var v = start; v <= end + step * 1e-6; v += step) out.push(Number(v.toPrecision(10)));
+  return out;
+}
+function fmtTick(v) {
+  if (Math.abs(v) >= 1000) return v.toFixed(0);
+  if (Math.abs(v) >= 10) return Number(v.toFixed(1)).toString();
+  return Number(v.toFixed(2)).toString();
+}
+function drawAxes(svg, W, H, pad, xMin, xMax, yMin, yMax, xLabel, yLabel) {
+  var xT = niceTicks(xMin, xMax, 5);
+  var yT = niceTicks(yMin, yMax, 5);
+  var x0 = xT[0], x1 = xT[xT.length - 1];
+  var y0 = yT[0], y1 = yT[yT.length - 1];
+  var sx = function(x) { return pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r); };
+  var sy = function(y) { return H - pad.b - (y - y0) / (y1 - y0) * (H - pad.t - pad.b); };
+  svgEl('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: '#FCFDFE', stroke: '#CBD5E1', 'stroke-width': 1 }, svg);
+  xT.forEach(function(v) {
+    var px = sx(v);
+    svgEl('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: px, y: H - pad.b + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  yT.forEach(function(v) {
+    var py = sy(v);
+    svgEl('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: pad.l - 7, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  if (xLabel) {
+    var xl = svgEl('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D' }, svg);
+    xl.textContent = xLabel;
+  }
+  if (yLabel) {
+    var cy = (pad.t + H - pad.b) / 2;
+    var yl = svgEl('text', { x: 14, y: cy, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D', transform: 'rotate(-90 14 ' + cy + ')' }, svg);
+    yl.textContent = yLabel;
+  }
+  return { sx: sx, sy: sy, x0: x0, x1: x1, y0: y0, y1: y1 };
+}
+function setupTabs(onSwitch) {
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.toggle('active', p.id === target);
+      });
+      if (typeof onSwitch === 'function') onSwitch(target);
+    });
+  });
+}
+function copyPromptText(btn, preId) {
+  var text = document.getElementById(preId).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ markCopied(btn); }).catch(function(){ fallbackCopy(text, btn); });
+  } else { fallbackCopy(text, btn); }
+}
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); markCopied(btn); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function markCopied(btn) {
+  var old = btn.innerText;
+  btn.innerText = 'تم النسخ ✓';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.innerText = old; btn.classList.remove('copied'); }, 1800);
+}
+
+
+(function() {
+  var seed = 1201, mode = 'ridge';
+  var xTr = [], xTe = [], uTr = [], uTe = [];
+  function trueF(x) { return 2.0 + 1.5 * x - 0.3 * x * x; }
+  function gen() {
+    var rng = mulberry32(seed), norm = makeNormal(rng);
+    xTr = []; xTe = []; uTr = []; uTe = [];
+    for (var i = 0; i < 35; i++) { xTr.push(-1.2 + (i + 0.5) / 35 * 6.4 + norm(0, 0.08)); uTr.push(norm(0, 1)); }
+    for (var i = 0; i < 25; i++) { xTe.push(-1.0 + rng() * 6.0); uTe.push(norm(0, 1)); }
+  }
+  function polyFeatures(xs, deg, stats) {
+    // Build degree 1..deg raw, standardize using train-only stats
+    var n = xs.length;
+    var raw = [];
+    for (var j = 1; j <= deg; j++) {
+      var col = [];
+      for (var i = 0; i < n; i++) col.push(Math.pow((xs[i] - 2.0) / 3.0, j));
+      raw.push(col);
+    }
+    var st = stats || raw.map(function(col){
+      var m = mean(col), s = sd(col, 0);
+      return { m: m, s: s > 1e-10 ? s : 1 };
+    });
+    var Z = [];
+    for (var i = 0; i < n; i++) {
+      var row = [];
+      for (var j = 0; j < deg; j++) row.push((raw[j][i] - st[j].m) / st[j].s);
+      Z.push(row);
+    }
+    return { Z: Z, stats: st };
+  }
+  function solveModel(Ztr, yTr, lam, kind) {
+    var n = Ztr.length, d = Ztr[0].length;
+    var ym = mean(yTr);
+    var yc = yTr.map(function(v){ return v - ym; });
+    if (kind === 'ridge') {
+      // (Z'Z + n*lam*I/3) b = Z'yc (scaled gently so slider 0..5 gives nice visual control)
+      var alpha = lam * 4.5;
+      var A = [], rhs = [];
+      for (var a = 0; a < d; a++) {
+        A[a] = [];
+        for (var b = 0; b < d; b++) {
+          var s = 0;
+          for (var i = 0; i < n; i++) s += Ztr[i][a] * Ztr[i][b];
+          A[a][b] = s + (a === b ? (alpha + 1e-6) : 0);
+        }
+        var r = 0;
+        for (var i = 0; i < n; i++) r += Ztr[i][a] * yc[i];
+        rhs[a] = [r];
+      }
+      var inv = matInv(A);
+      var coef = inv ? matMul(inv, rhs).map(function(row){ return row[0]; }) : new Array(d).fill(0);
+      return { intercept: ym, coef: coef };
+    } else {
+      // Lasso Coordinate Descent
+      var coef = new Array(d).fill(0);
+      var pen = lam * 0.28 * n; // scaled for slider 0..5
+      var colNorm = [];
+      for (var j = 0; j < d; j++) {
+        var s = 0;
+        for (var i = 0; i < n; i++) s += Ztr[i][j] * Ztr[i][j];
+        colNorm.push(s);
+      }
+      var pred = new Array(n).fill(0);
+      for (var it = 0; it < 180; it++) {
+        for (var j = 0; j < d; j++) {
+          var oldB = coef[j], rho = 0;
+          for (var i = 0; i < n; i++) rho += Ztr[i][j] * (yc[i] - pred[i] + oldB * Ztr[i][j]);
+          var newB = 0;
+          if (rho > pen) newB = (rho - pen) / colNorm[j];
+          else if (rho < -pen) newB = (rho + pen) / colNorm[j];
+          var diff = newB - oldB;
+          if (diff !== 0) {
+            for (var i = 0; i < n; i++) pred[i] += diff * Ztr[i][j];
+            coef[j] = newB;
+          }
+        }
+      }
+      return { intercept: ym, coef: coef };
+    }
+  }
+  function evalModel(mod, Z, y) {
+    var n = y.length, sse = 0, tss = 0, ym = mean(y), preds = [];
+    for (var i = 0; i < n; i++) {
+      var p = mod.intercept;
+      for (var j = 0; j < mod.coef.length; j++) p += mod.coef[j] * Z[i][j];
+      preds.push(p);
+      var e = y[i] - p; sse += e * e;
+      var dy = y[i] - ym; tss += dy * dy;
+    }
+    return { mse: sse / n, r2: tss > 0 ? Math.max(0, 1 - sse / tss) : 0, preds: preds };
+  }
+
+  function update() {
+    var deg = Number(document.getElementById('l12Deg').value);
+    var sig = Number(document.getElementById('l12Sig').value);
+    var lam = Number(document.getElementById('l12Lam').value);
+    document.getElementById('l12DegVal').textContent = String(deg);
+    document.getElementById('l12SigVal').textContent = sig.toFixed(2);
+    document.getElementById('l12LamVal').textContent = lam.toFixed(1);
+
+    var yTr = xTr.map(function(x, i){ return trueF(x) + sig * uTr[i]; });
+    var yTe = xTe.map(function(x, i){ return trueF(x) + sig * uTe[i]; });
+
+    var fTr = polyFeatures(xTr, deg, null);
+    var fTe = polyFeatures(xTe, deg, fTr.stats);
+    var mod = solveModel(fTr.Z, yTr, lam, mode);
+    var evTr = evalModel(mod, fTr.Z, yTr);
+    var evTe = evalModel(mod, fTe.Z, yTe);
+    var nz = mod.coef.filter(function(c){ return Math.abs(c) > 1e-4; }).length;
+
+    var diagHtml, alCls, alTxt;
+    if (deg >= 7 && lam < 0.3 && evTe.mse > evTr.mse * 2.2) {
+      diagHtml = '<span class="badge badge-red">إفراط في التوفيق!</span>';
+      alCls = 'alert-box danger';
+      alTxt = 'فخ الإفراط في التوفيق (Overfitting)! ارتفع R² في مسح التدريب إلى ' + evTr.r2.toFixed(3) + ' لكن خطأ التنبؤ MSE في مسح الاختبار انفجر إلى ' + evTe.mse.toFixed(2) + '! جرّب رفع شريط العقوبة λ.';
+    } else if (deg >= 7 && lam >= 0.4) {
+      diagHtml = '<span class="badge badge-green">كبح بالتنظيم</span>';
+      alCls = 'alert-box';
+      alTxt = 'نجاح الانحدار المنتظم (' + (mode === 'ridge' ? 'Ridge' : 'Lasso') + '): كبحت العقوبة λ التذبذب وخفضت MSE في مسح الاختبار إلى ' + evTe.mse.toFixed(2) + ' (' + nz + ' معاملات نشطة).';
+    } else if (deg === 1 && lam === 0) {
+      diagHtml = '<span class="badge badge-orange">نقص توفيق</span>';
+      alCls = 'alert-box warn';
+      alTxt = 'نقص في التوفيق (Underfitting): الخط المستقيم أبسط من العلاقة الحقيقية التربيعية.';
+    } else {
+      diagHtml = '<span class="badge badge-green">توازن جيد</span>';
+      alCls = 'alert-box';
+      alTxt = 'توازن جيد بين التعقيد والتعميم على الأسر الجديدة في مسح الاختبار (MSE = ' + evTe.mse.toFixed(2) + ').';
+    }
+    var al = document.getElementById('l12Alert');
+    al.className = alCls; al.textContent = alTxt;
+
+    document.getElementById('l12Table').innerHTML =
+      '<tr><td class="num">' + fmt(evTr.r2, 4) + '</td><td class="num">' + fmt(evTr.mse, 3) + '</td><td class="num ' + (evTe.mse > evTr.mse * 2.2 ? 'bias-bad' : 'bias-good') + '">' + fmt(evTe.mse, 3) + '</td><td class="num">' + nz + ' / ' + deg + '</td><td>' + diagHtml + '</td></tr>';
+
+    // Chart 1: Fitted curve + train/test scatter
+    var s1 = document.getElementById('l12Chart1'); clearSvg(s1);
+    var gridX = [], gridY = [];
+    for (var k = 0; k <= 80; k++) gridX.push(-1.2 + 6.4 * (k / 80));
+    var fG = polyFeatures(gridX, deg, fTr.stats);
+    for (var k = 0; k < gridX.length; k++) {
+      var p = mod.intercept;
+      for (var j = 0; j < mod.coef.length; j++) p += mod.coef[j] * fG.Z[k][j];
+      gridY.push(p);
+    }
+    var allY = yTr.concat(yTe);
+    var yLo = Math.min.apply(null, allY) - 1.2, yHi = Math.max.apply(null, allY) + 1.2;
+    var ax1 = drawAxes(s1, 420, 260, {l:42,r:14,t:14,b:34}, -1.3, 5.3, yLo, yHi, 'دخل الأسرة (X)', 'فجوة الاحتياج (Y)');
+    var pTrue = '', pFit = '';
+    for (var k = 0; k < gridX.length; k++) {
+      pTrue += (k === 0 ? 'M' : 'L') + ax1.sx(gridX[k]).toFixed(1) + ',' + ax1.sy(trueF(gridX[k])).toFixed(1) + ' ';
+      var yc = Math.max(ax1.y0, Math.min(ax1.y1, gridY[k]));
+      pFit += (k === 0 ? 'M' : 'L') + ax1.sx(gridX[k]).toFixed(1) + ',' + ax1.sy(yc).toFixed(1) + ' ';
+    }
+    svgEl('path', { d: pTrue, fill: 'none', stroke: '#2E7D32', 'stroke-width': 2.3, 'stroke-dasharray': '6,4' }, s1);
+    svgEl('path', { d: pFit, fill: 'none', stroke: '#B91C1C', 'stroke-width': 2.5 }, s1);
+    for (var i = 0; i < 35; i++) svgEl('circle', { cx: ax1.sx(xTr[i]), cy: ax1.sy(yTr[i]), r: 3.3, fill: '#1E40AF', opacity: 0.8 }, s1);
+    for (var i = 0; i < 25; i++) svgEl('circle', { cx: ax1.sx(xTe[i]), cy: ax1.sy(yTe[i]), r: 3.8, fill: '#E65100', stroke: '#fff', 'stroke-width': 0.8, opacity: 0.9 }, s1);
+
+    // Chart 2: U-shaped MSE curve across degrees 1..12
+    var s2 = document.getElementById('l12Chart2'); clearSvg(s2);
+    var mseTrList = [], mseTeList = [];
+    for (var d = 1; d <= 12; d++) {
+      var fd = polyFeatures(xTr, d, null);
+      var fdt = polyFeatures(xTe, d, fd.stats);
+      var md = solveModel(fd.Z, yTr, lam, mode);
+      mseTrList.push(evalModel(md, fd.Z, yTr).mse);
+      mseTeList.push(Math.min(18, evalModel(md, fdt.Z, yTe).mse)); // cap extremes for chart legibility
+    }
+    var mMax = Math.max(2.0, Math.max.apply(null, mseTeList) * 1.1);
+    var ax2 = drawAxes(s2, 420, 260, {l:44,r:14,t:14,b:34}, 1, 12, 0, mMax, 'درجة تعقيد النموذج', 'MSE (مقصوص عند 18)');
+    var pMtr = '', pMte = '';
+    for (var d = 1; d <= 12; d++) {
+      pMtr += (d === 1 ? 'M' : 'L') + ax2.sx(d).toFixed(1) + ',' + ax2.sy(mseTrList[d - 1]).toFixed(1) + ' ';
+      pMte += (d === 1 ? 'M' : 'L') + ax2.sx(d).toFixed(1) + ',' + ax2.sy(mseTeList[d - 1]).toFixed(1) + ' ';
+    }
+    svgEl('path', { d: pMtr, fill: 'none', stroke: '#1E40AF', 'stroke-width': 2.3 }, s2);
+    svgEl('path', { d: pMte, fill: 'none', stroke: '#B91C1C', 'stroke-width': 2.5 }, s2);
+    // Mark current degree
+    svgEl('line', { x1: ax2.sx(deg), y1: ax2.sy(0), x2: ax2.sx(deg), y2: ax2.sy(ax2.y1), stroke: '#475569', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }, s2);
+    svgEl('circle', { cx: ax2.sx(deg), cy: ax2.sy(mseTeList[deg - 1]), r: 5, fill: '#B91C1C', stroke: '#fff', 'stroke-width': 1.5 }, s2);
+  }
+
+  document.getElementById('l12ModeRidge').addEventListener('click', function(){
+    mode = 'ridge'; this.classList.add('active'); document.getElementById('l12ModeLasso').classList.remove('active'); update();
+  });
+  document.getElementById('l12ModeLasso').addEventListener('click', function(){
+    mode = 'lasso'; this.classList.add('active'); document.getElementById('l12ModeRidge').classList.remove('active'); update();
+  });
+  document.getElementById('l12Deg').addEventListener('input', update);
+  document.getElementById('l12Sig').addEventListener('input', update);
+  document.getElementById('l12Lam').addEventListener('input', update);
+  document.getElementById('l12Resample').addEventListener('click', function(){ seed += 79; gen(); update(); });
+  gen(); update();
+})();
+
+</script>
+</body>
+</html>

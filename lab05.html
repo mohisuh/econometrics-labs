@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الخامس: فترات الثقة وحزام التنبؤ (أراضي الوقف الزراعي) | مختبرات الاقتصاد القياسي</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #1B365D;
+  --navy-dark: #122643;
+  --blue: #1E40AF;
+  --blue-soft: #EAF3FB;
+  --blue-border: #1A73E8;
+  --green: #2E7D32;
+  --green-soft: #EDF7ED;
+  --green-border: #43A047;
+  --orange: #E65100;
+  --orange-soft: #FFF4E5;
+  --red: #B91C1C;
+  --red-soft: #FEF2F2;
+  --bg: #F4F6F9;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #CBD5E1;
+  --zebra: #F8FAFC;
+  --shadow: 0 2px 10px rgba(27, 54, 93, 0.08);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--blue) 100%);
+  color: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group { display: flex; flex-direction: column; gap: 2px; }
+.brand-kicker {
+  font-size: 0.79rem;
+  color: #BFDBFE;
+  font-weight: 500;
+}
+.brand-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand-sub {
+  font-size: 0.85rem;
+  color: #E2E8F0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: background 0.15s ease;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.24); text-decoration: none; }
+.nav-btn.disabled { opacity: 0.42; pointer-events: none; }
+
+.container {
+  max-width: 1140px;
+  margin: 22px auto 34px;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intro-banner {
+  background: var(--blue-soft);
+  border-right: 4px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+  color: #1E3A5F;
+}
+.intro-banner strong { color: var(--navy); }
+
+.eq-chip {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--navy-dark);
+  margin-inline-start: 6px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.tab-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tab-btn:hover:not(.active) { background: #E2E8F0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.charts-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .charts-2 { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.08rem; }
+}
+
+.controls-panel {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.control-group { margin-bottom: 16px; }
+.control-group:last-of-type { margin-bottom: 12px; }
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.control-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 6px;
+}
+
+.range-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted);
+  direction: ltr;
+  margin-top: 2px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+  flex: 1 1 auto;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--blue); }
+.btn-secondary { background: #E2E8F0; color: var(--navy); }
+.btn-secondary:hover { background: #CBD5E1; }
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.seg-btn {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.kpi.green { border-top-color: var(--green); }
+.kpi.orange { border-top-color: var(--orange); }
+.kpi.red { border-top-color: var(--red); }
+.kpi-label {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.kpi-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+}
+
+table.results-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: #fff;
+  min-width: 560px;
+}
+table.results-table th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 7px;
+  border-bottom: 2px solid var(--navy-dark);
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table tbody tr:nth-child(even) td {
+  background: var(--zebra);
+}
+table.results-table td.param-name {
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy);
+}
+table.results-table td.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+table.results-table tr.summary-row td {
+  background: #F1F5F9 !important;
+  font-weight: 700;
+  border-top: 2px solid #94A3B8;
+}
+
+.bias-good { color: var(--green); }
+.bias-warn { color: var(--orange); }
+.bias-bad { color: var(--red); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-start: 4px;
+}
+.badge-green { background: #DCFCE7; color: #166534; }
+.badge-orange { background: #FFEDD5; color: #9A3412; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+
+.alert-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.89rem;
+  margin-bottom: 12px;
+  border-right: 4px solid var(--green);
+  background: var(--green-soft);
+  color: #1B4332;
+}
+.alert-box.warn {
+  border-right-color: var(--orange);
+  background: var(--orange-soft);
+  color: #7C2D12;
+}
+.alert-box.danger {
+  border-right-color: var(--red);
+  background: var(--red-soft);
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.chart-box {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 10px 6px;
+  margin-bottom: 12px;
+}
+.chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  direction: ltr;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) { .tasks-grid { grid-template-columns: 1fr; } }
+
+.task-card {
+  background: var(--green-soft);
+  border: 1px solid #BBF7D0;
+  border-right: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.task-card h4 { color: var(--green); font-size: 0.92rem; margin-bottom: 4px; }
+
+.note-box {
+  background: var(--orange-soft);
+  border: 1px solid #FED7AA;
+  border-right: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.89rem;
+  color: #7C2D12;
+  margin-top: 12px;
+}
+
+details.disclosure {
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  overflow: hidden;
+}
+details.disclosure summary {
+  cursor: pointer;
+  padding: 13px 18px;
+  background: #F1F5F9;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::after {
+  content: '▾';
+  font-size: 1rem;
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+details.disclosure[open] summary::after { transform: rotate(180deg); }
+.disclosure-body {
+  padding: 16px 20px;
+  font-size: 0.89rem;
+  border-top: 1px solid #E2E8F0;
+}
+.disclosure-body h4 { color: var(--navy); margin: 12px 0 6px; font-size: 0.92rem; }
+.disclosure-body h4:first-child { margin-top: 0; }
+.prompt-pre {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--navy); color: #fff; }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+
+.page-footer {
+  max-width: 1140px;
+  margin: 0 auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Index page */
+.search-bar {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+}
+.search-bar:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  padding-right: 12px;
+  border-right: 4px solid var(--blue);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.lab-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid var(--green);
+  border-radius: 11px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.lab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,54,93,0.12); }
+.lab-card-num { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.lab-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 6px; }
+.lab-card-desc { font-size: 0.85rem; color: #475569; line-height: 1.65; }
+.lab-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lab-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.lab-card-link:hover { background: var(--blue); text-decoration: none; }
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <div class="brand-kicker">كتاب الاقتصاد القياسي — مختبرات المحاكاة القياسية التفاعلية</div>
+      <div class="brand-title">الفصل الخامس: فترات الثقة وحزام التنبؤ (أراضي الوقف الزراعي)</div>
+      <div class="brand-sub">تطبيق في الاقتصاد الاجتماعي: اختبار ادّعاء شركة السماد مقابل قطعة أرض وقفية واحدة</div>
+    </div>
+    <nav class="nav-links" aria-label="التنقل بين المختبرات">
+      <a class="nav-btn" href="index.html">⌂ الفهرس</a>
+      <a class="nav-btn" href="lab04.html">الفصل السابق ←</a>
+      <a class="nav-btn" href="lab06.html">→ الفصل التالي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro-banner">
+    <strong>فكرة المختبر:</strong> لترسيخ التفسير الصحيح لـ <strong>فترة الثقة (95%)</strong> والفارق الحاسم بين <strong>حزام الثقة للقيمة المتوسطة</strong> و<strong>حزام الثقة للقيمة الإفرادية</strong> في تجربة أراضي الوقف الزراعي (السماد والمحصول)، استخدم التبويبين التاليين. <span class="eq-chip">β₁ = 0.068 | X̄ = 40</span>
+  </div>
+
+  
+<section class="card">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="l5t1">التبويب الأول: معنى فترة الثقة (20 عينة متتالية)</button>
+    <button type="button" class="tab-btn" data-tab="l5t2">التبويب الثاني: حزام التنبؤ (شركة السماد مقابل قطعة أرض وقفية)</button>
+  </div>
+
+  <div id="l5t1" class="tab-panel active">
+    <div class="grid-2">
+      <div class="controls-panel">
+        <div class="control-group">
+          <div class="control-label">
+            <span>مستوى الثقة</span>
+            <span class="control-val" id="l5ConfVal">95%</span>
+          </div>
+          <input type="range" id="l5Conf" min="1" max="3" step="1" value="2">
+          <div class="range-bounds"><span>90%</span><span>95%</span><span>99%</span></div>
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <span>حجم كل عينة (<span class="ltr">n</span> قطعة أرض)</span>
+            <span class="control-val" id="l5NVal">15</span>
+          </div>
+          <input type="range" id="l5N" min="7" max="60" step="1" value="15">
+          <div class="range-bounds"><span>7</span><span>30</span><span>60</span></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="l5Draw20">سحب 20 عينة جديدة</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <colgroup>
+              <col style="width:26%">
+              <col style="width:18%">
+              <col style="width:18%">
+              <col style="width:19%">
+              <col style="width:19%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>المؤشر</th>
+                <th>القيمة الحقيقية β₁</th>
+                <th>مستوى الثقة الاسمي</th>
+                <th>العينات المصيبة</th>
+                <th>نسبة التغطية الفعلية</th>
+              </tr>
+            </thead>
+            <tbody id="l5Table1"></tbody>
+          </table>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">20 فترة ثقة لأثر السماد (β̂₁): الأخضر يصيب β₁ الحقيقي (0.068) والأحمر يخطئه</div>
+          <svg id="l5CIs" class="chart-svg" viewBox="0 0 620 340"></svg>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#2E7D32;"></span> فترة تحتوي <span class="ltr">0.068</span></span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C;"></span> فترة لا تحتوي <span class="ltr">0.068</span></span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#1B365D;"></span> خط <span class="ltr">β₁ = 0.068</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="l5t2" class="tab-panel">
+    <div class="grid-2">
+      <div class="controls-panel">
+        <div class="control-group">
+          <div class="control-label">
+            <span>قيمة السماد المختبَرة (<span class="ltr">X₀</span> كغ/هكتار)</span>
+            <span class="control-val" id="l5X0Val">55</span>
+          </div>
+          <input type="range" id="l5X0" min="10" max="90" step="1" value="55">
+          <div class="range-bounds"><span>10</span><span>40 (الوسط)</span><span>90</span></div>
+        </div>
+        <p style="font-size:0.84rem; color:#475569; margin-bottom:10px;">يستند هذا التبويب إلى بيانات مثال الوقف الزراعي الأصلية في الكتاب (<span class="ltr">n = 7, X̄ = 40, s = 0.3485, Ŷ₀ = 3.286 + 0.0679 X₀</span>)، ويختبر الادعاء القائل بأن المحصول يساوي <span class="ltr">7.50</span> طن/هكتار عند <span class="ltr">X₀</span> (اختبار جانب واحد، مستوى 5%، قيمة حرجة <span class="ltr">t₀.₀₅ = 2.015</span>).</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="l5Set55">اختبار مثال الكتاب (X₀ = 55)</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="table-wrap">
+          <table class="results-table">
+            <colgroup>
+              <col style="width:24%">
+              <col style="width:14%">
+              <col style="width:14%">
+              <col style="width:16%">
+              <col style="width:14%">
+              <col style="width:18%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>نوع الإسقاط عند X₀</th>
+                <th>التنبؤ Ŷ₀</th>
+                <th>الخطأ المعياري</th>
+                <th>حدود الثقة 95%</th>
+                <th>إحصائية t مقابل 7.5</th>
+                <th>قرار الاختبار (5%)</th>
+              </tr>
+            </thead>
+            <tbody id="l5Table2"></tbody>
+          </table>
+        </div>
+        <div class="chart-box">
+          <div class="chart-title">حزاما الثقة 95%: القيمة المتوسطة (أضيق) مقابل القيمة الإفرادية (أوسع)</div>
+          <svg id="l5Belt" class="chart-svg" viewBox="0 0 620 310"></svg>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#1B365D;"></span> خط الانحدار</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#1A73E8;"></span> حزام المتوسط (أضيق)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#E65100;"></span> حزام الإفرادي (أوسع)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#B91C1C;"></span> ادّعاء <span class="ltr">7.5</span> طن</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="card">
+    <div class="card-title">جرّب ولاحظ (مهام الطالب في المختبر)</div>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <h4>التجربة الأولى: تكرار العينات وفترة الثقة</h4>
+        <p>اضغط «سحب 20 عينة جديدة» عدة مرات عند مستوى ثقة 95%؛ ولاحظ أن نحو 19 فترة من كل 20 (أي 95%) تقطع خط β₁ الحقيقي بينما تفشل فترة واحدة تقريباً!</p>
+      </div>
+      <div class="task-card">
+        <h4>التجربة الثانية: الابتعاد عن الوسط وفحص الادّعاء</h4>
+        <p>في التبويب الثاني، اختبر أولاً عند X₀ = 55 لفهم سبب رفض ادّعاء شركة السماد (متوسط) وعدم رفض تجربة قطعة أرض وقفية واحدة (إفرادي)، ثم حرّك شريط السماد X₀ نحو 85 وراقب تضخم عرض الحزامين.</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>تنبيه نقدي (حدود المحاكاة):</strong> تذكّر دائماً ألا تحذف متغيراً مهماً نظرياً لمجرد ارتفاع قيمته الاحتمالية (p-value > 0.05) في عينة صغيرة؛ فقد يكون ذلك بسبب التعدد الخطي، وحذفه يوقعك في تحيز المتغير المحذوف.
+    </div>
+    <p style="margin-top:10px; font-size:0.84rem; color:#475569;"><em>للتطبيق البرمجي العملي لقراءة جداول مخرجات الانحدار، وحساب قيم t و F و p-value وفترات الثقة باستخدام EViews و MATLAB، يُرجى الرجوع إلى الفصل الخامس في الدليلين البرمجيين المرافقين للكتاب.</em></p>
+  </section>
+
+  <details class="disclosure">
+    <summary>حول هذا المختبر (أمر التوليد والإفصاح المنهجي والترخيص)</summary>
+    <div class="disclosure-body">
+      <h4>1. أمر التوليد الأصلي بالذكاء الاصطناعي (للشفافية والإثراء الاختياري)</h4>
+      <pre class="prompt-pre" id="genPrompt">أنشئ لي صفحة ويب تفاعلية (ملف HTML واحد يعمل مباشرةً في المتصفح) لمحاكاة قياسية تفاعلية للاستدلال الإحصائي وفترات الثقة لمحصول أراضي الوقف الزراعي (β₁ = 0.068 و X̄ = 40) من تبويبين: الأول يسحب 20 عينة عشوائية متتالية ويعرض فترات الثقة الـ 20 فوق خط عمودي يمثل 0.068 مع شريطي تحكم (Sliders) لمستوى الثقة (90%, 95%, 99%) وحجم العينة n. الثاني يرسم حزامي الثقة 95% للقيمة المتوسطة (أضيق) والإفرادية (أوسع) لبيانات الكتاب السبع مع شريط تحكم لـ X₀ يختبر ادّعاء 7.5 طن مقابل قطعة أرض واحدة.</pre>
+      <button type="button" class="copy-btn" onclick="copyPromptText(this, 'genPrompt')">نسخ الأمر</button>
+
+      <h4>2. بيان التحقق والمراجعة البشرية</h4>
+      <p>تم التحقق حسابياً من مطابقة أرقام التبويب الثاني (b₀=3.2857، b₁=0.0679، s=0.3485، SE_mean=0.165، t_mean=-2.93، SE_ind=0.385، t_ind=-1.25 عند X₀=55) للكتاب تماماً.</p>
+
+      <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
+      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="page-footer">
+  مشروع كتاب الاقتصاد القياسي — مختبر الفصل 5 | يعمل محلياً داخل المتصفح دون إرسال أي بيانات خارج جهازك.
+</footer>
+
+<script>
+
+function mulberry32(a) {
+  return function() {
+    var t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeNormal(rng) {
+  var spare = null;
+  return function(mu, sd) {
+    if (mu === undefined) mu = 0;
+    if (sd === undefined) sd = 1;
+    if (spare !== null) { var v = spare; spare = null; return mu + sd * v; }
+    var u, w, s;
+    do {
+      u = rng() * 2 - 1;
+      w = rng() * 2 - 1;
+      s = u * u + w * w;
+    } while (s >= 1 || s === 0);
+    var m = Math.sqrt(-2.0 * Math.log(s) / s);
+    spare = w * m;
+    return mu + sd * (u * m);
+  };
+}
+function fmt(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return n.toFixed(d);
+}
+function fmtSigned(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return (n > 0 ? '+' : '') + n.toFixed(d);
+}
+function mean(a) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) s += a[i];
+  return s / Math.max(1, a.length);
+}
+function sd(a, ddof) {
+  if (ddof === undefined) ddof = 1;
+  var m = mean(a), s = 0;
+  for (var i = 0; i < a.length; i++) { var d = a[i] - m; s += d * d; }
+  return Math.sqrt(s / Math.max(1, a.length - ddof));
+}
+function transpose(A) {
+  var m = A.length, n = A[0].length, R = [];
+  for (var j = 0; j < n; j++) {
+    R[j] = [];
+    for (var i = 0; i < m; i++) R[j][i] = A[i][j];
+  }
+  return R;
+}
+function matMul(A, B) {
+  var m = A.length, k = A[0].length, n = B[0].length, R = [];
+  for (var i = 0; i < m; i++) {
+    R[i] = [];
+    for (var j = 0; j < n; j++) {
+      var s = 0;
+      for (var p = 0; p < k; p++) s += A[i][p] * B[p][j];
+      R[i][j] = s;
+    }
+  }
+  return R;
+}
+function matInv(M) {
+  var n = M.length, A = [], I = [];
+  for (var i = 0; i < n; i++) {
+    A[i] = M[i].slice();
+    I[i] = [];
+    for (var j = 0; j < n; j++) I[i][j] = (i === j) ? 1 : 0;
+  }
+  for (var i = 0; i < n; i++) {
+    var maxR = i, maxV = Math.abs(A[i][i]);
+    for (var r = i + 1; r < n; r++) {
+      if (Math.abs(A[r][i]) > maxV) { maxV = Math.abs(A[r][i]); maxR = r; }
+    }
+    if (maxV < 1e-12) return null;
+    if (maxR !== i) {
+      var t = A[i]; A[i] = A[maxR]; A[maxR] = t;
+      t = I[i]; I[i] = I[maxR]; I[maxR] = t;
+    }
+    var piv = A[i][i];
+    for (var j = 0; j < n; j++) { A[i][j] /= piv; I[i][j] /= piv; }
+    for (var r = 0; r < n; r++) {
+      if (r === i) continue;
+      var f = A[r][i];
+      for (var j = 0; j < n; j++) {
+        A[r][j] -= f * A[i][j];
+        I[r][j] -= f * I[i][j];
+      }
+    }
+  }
+  return I;
+}
+function fitOLS(X, y) {
+  var n = X.length, k = X[0].length;
+  var Xt = transpose(X);
+  var XtX = matMul(Xt, X);
+  var XtXInv = matInv(XtX);
+  if (!XtXInv) return null;
+  var Xty = [];
+  for (var j = 0; j < k; j++) {
+    var s = 0;
+    for (var i = 0; i < n; i++) s += X[i][j] * y[i];
+    Xty[j] = [s];
+  }
+  var bMat = matMul(XtXInv, Xty);
+  var b = bMat.map(function(row){ return row[0]; });
+  var ym = mean(y), yhat = [], resid = [], sse = 0, tss = 0;
+  for (var i = 0; i < n; i++) {
+    var yh = 0;
+    for (var j = 0; j < k; j++) yh += X[i][j] * b[j];
+    yhat[i] = yh;
+    var e = y[i] - yh;
+    resid[i] = e;
+    sse += e * e;
+    var d = y[i] - ym;
+    tss += d * d;
+  }
+  var df = Math.max(1, n - k);
+  var s2 = sse / df;
+  var se = [], tstat = [];
+  for (var j = 0; j < k; j++) {
+    se[j] = Math.sqrt(Math.max(0, s2 * XtXInv[j][j]));
+    tstat[j] = se[j] > 0 ? b[j] / se[j] : 0;
+  }
+  var r2 = tss > 0 ? Math.max(0, 1 - sse / tss) : 0;
+  var adjR2 = n > k ? 1 - (1 - r2) * (n - 1) / df : r2;
+  var dwNum = 0;
+  for (var i = 1; i < n; i++) { var de = resid[i] - resid[i - 1]; dwNum += de * de; }
+  var dw = sse > 0 ? dwNum / sse : 2;
+  return { b: b, se: se, t: tstat, yhat: yhat, resid: resid, s2: s2, s: Math.sqrt(s2), sse: sse, tss: tss, r2: r2, adjR2: adjR2, dw: dw, XtXInv: XtXInv, df: df, n: n, k: k };
+}
+function whiteSE(X, resid, XtXInv) {
+  var n = X.length, k = X[0].length, meat = [];
+  for (var a = 0; a < k; a++) { meat[a] = []; for (var b = 0; b < k; b++) meat[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) meat[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, meat), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function neweyWestSE(X, resid, XtXInv, L) {
+  if (L === undefined) L = 4;
+  var n = X.length, k = X[0].length, S = [];
+  for (var a = 0; a < k; a++) { S[a] = []; for (var b = 0; b < k; b++) S[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) S[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  for (var lag = 1; lag <= L; lag++) {
+    var w = 1 - lag / (L + 1);
+    for (var i = lag; i < n; i++) {
+      var ee = resid[i] * resid[i - lag];
+      for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) {
+        S[a][b] += w * ee * (X[i][a] * X[i - lag][b] + X[i - lag][a] * X[i][b]);
+      }
+    }
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, S), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function erfApprox(x) {
+  var sign = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normalCDF(x) { return 0.5 * (1 + erfApprox(x / Math.SQRT2)); }
+function tCritTwoSided(confPct, df) {
+  var zMap = { 90: 1.6449, 95: 1.9600, 99: 2.5758 };
+  var z = zMap[confPct] || 1.9600;
+  var d = Math.max(1, df);
+  if (d === 1 && confPct === 95) return 12.7062;
+  if (d === 2 && confPct === 95) return 4.3027;
+  if (d === 3 && confPct === 95) return 3.1824;
+  if (d === 4 && confPct === 95) return 2.7764;
+  if (d === 5 && confPct === 95) return 2.5706;
+  if (d === 1 && confPct === 90) return 6.3138;
+  if (d === 2 && confPct === 90) return 2.9200;
+  if (d === 5 && confPct === 90) return 2.0150;
+  if (d === 1 && confPct === 99) return 63.6567;
+  if (d === 2 && confPct === 99) return 9.9248;
+  if (d === 5 && confPct === 99) return 4.0321;
+  var g1 = (z * z * z + z) / (4 * d);
+  var g2 = (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / (96 * d * d);
+  var g3 = (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * Math.pow(z, 3) - 15 * z) / (384 * d * d * d);
+  return z + g1 + g2 + g3;
+}
+function approxP(tVal, df) {
+  var t = Math.abs(tVal);
+  if (!isFinite(t)) return 0;
+  var d = Math.max(2, df);
+  var z = Math.sqrt((d - 0.6667) * Math.log(1 + (t * t) / d));
+  return Math.max(0, Math.min(1, 2 * (1 - normalCDF(z))));
+}
+function fmtP(p) { return p < 0.0001 ? '< 0.0001' : p.toFixed(4); }
+
+function svgEl(tag, attrs, parent) {
+  var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+function clearSvg(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function niceTicks(minV, maxV, count) {
+  if (count === undefined) count = 5;
+  if (!isFinite(minV) || !isFinite(maxV)) { minV = 0; maxV = 1; }
+  if (Math.abs(maxV - minV) < 1e-9) { minV -= 1; maxV += 1; }
+  var raw = (maxV - minV) / count;
+  var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  var norm = raw / mag;
+  var step = norm < 1.5 ? 1 * mag : norm < 3.5 ? 2 * mag : norm < 7.5 ? 5 * mag : 10 * mag;
+  var start = Math.floor(minV / step) * step;
+  var end = Math.ceil(maxV / step) * step;
+  var out = [];
+  for (var v = start; v <= end + step * 1e-6; v += step) out.push(Number(v.toPrecision(10)));
+  return out;
+}
+function fmtTick(v) {
+  if (Math.abs(v) >= 1000) return v.toFixed(0);
+  if (Math.abs(v) >= 10) return Number(v.toFixed(1)).toString();
+  return Number(v.toFixed(2)).toString();
+}
+function drawAxes(svg, W, H, pad, xMin, xMax, yMin, yMax, xLabel, yLabel) {
+  var xT = niceTicks(xMin, xMax, 5);
+  var yT = niceTicks(yMin, yMax, 5);
+  var x0 = xT[0], x1 = xT[xT.length - 1];
+  var y0 = yT[0], y1 = yT[yT.length - 1];
+  var sx = function(x) { return pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r); };
+  var sy = function(y) { return H - pad.b - (y - y0) / (y1 - y0) * (H - pad.t - pad.b); };
+  svgEl('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: '#FCFDFE', stroke: '#CBD5E1', 'stroke-width': 1 }, svg);
+  xT.forEach(function(v) {
+    var px = sx(v);
+    svgEl('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: px, y: H - pad.b + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  yT.forEach(function(v) {
+    var py = sy(v);
+    svgEl('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: pad.l - 7, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  if (xLabel) {
+    var xl = svgEl('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D' }, svg);
+    xl.textContent = xLabel;
+  }
+  if (yLabel) {
+    var cy = (pad.t + H - pad.b) / 2;
+    var yl = svgEl('text', { x: 14, y: cy, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D', transform: 'rotate(-90 14 ' + cy + ')' }, svg);
+    yl.textContent = yLabel;
+  }
+  return { sx: sx, sy: sy, x0: x0, x1: x1, y0: y0, y1: y1 };
+}
+function setupTabs(onSwitch) {
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.toggle('active', p.id === target);
+      });
+      if (typeof onSwitch === 'function') onSwitch(target);
+    });
+  });
+}
+function copyPromptText(btn, preId) {
+  var text = document.getElementById(preId).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ markCopied(btn); }).catch(function(){ fallbackCopy(text, btn); });
+  } else { fallbackCopy(text, btn); }
+}
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); markCopied(btn); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function markCopied(btn) {
+  var old = btn.innerText;
+  btn.innerText = 'تم النسخ ✓';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.innerText = old; btn.classList.remove('copied'); }, 1800);
+}
+
+
+(function() {
+  setupTabs(function(tab){ if (tab === 'l5t1') drawTab1(); else drawTab2(); });
+  var seed = 503;
+  var confMap = { 1: 90, 2: 95, 3: 99 };
+
+  function drawTab1() {
+    var conf = confMap[Number(document.getElementById('l5Conf').value)];
+    var n = Number(document.getElementById('l5N').value);
+    document.getElementById('l5ConfVal').textContent = conf + '%';
+    document.getElementById('l5NVal').textContent = String(n);
+    var tc = tCritTwoSided(conf, n - 2);
+    var rng = mulberry32(seed);
+    var norm = makeNormal(rng);
+    var cis = [], hits = 0;
+    for (var s = 0; s < 20; s++) {
+      var xArr = [], yArr = [];
+      for (var i = 0; i < n; i++) {
+        var x = 10 + rng() * 60;
+        xArr.push(x);
+        yArr.push(3.286 + 0.068 * x + norm(0, 0.45));
+      }
+      var res = fitOLS(xArr.map(function(x){ return [1, x]; }), yArr);
+      var lo = res.b[1] - tc * res.se[1];
+      var hi = res.b[1] + tc * res.se[1];
+      var hit = (lo <= 0.068 && hi >= 0.068);
+      if (hit) hits++;
+      cis.push({ b1: res.b[1], lo: lo, hi: hi, hit: hit });
+    }
+    document.getElementById('l5Table1').innerHTML =
+      '<tr>' +
+      '<td class="param-name">ملخص الـ 20 عينة</td>' +
+      '<td class="num">0.0680</td>' +
+      '<td class="num">' + conf + '%</td>' +
+      '<td class="num">' + hits + ' / 20</td>' +
+      '<td class="num ' + (hits >= 17 ? 'bias-good' : 'bias-warn') + '">' + (hits * 5) + '%</td>' +
+      '</tr>';
+
+    var svg = document.getElementById('l5CIs');
+    clearSvg(svg);
+    var xLo = Math.min(0.035, Math.min.apply(null, cis.map(function(c){ return c.lo; })));
+    var xHi = Math.max(0.100, Math.max.apply(null, cis.map(function(c){ return c.hi; })));
+    var pad = { l: 48, r: 22, t: 18, b: 36 }, W = 620, H = 340;
+    var sx = function(v){ return pad.l + (v - xLo) / (xHi - xLo) * (W - pad.l - pad.r); };
+    svgEl('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: '#FCFDFE', stroke: '#CBD5E1' }, svg);
+    var ticks = niceTicks(xLo, xHi, 6);
+    ticks.forEach(function(v) {
+      if (v < xLo || v > xHi) return;
+      var px = sx(v);
+      svgEl('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#E2E8F0' }, svg);
+      var lbl = svgEl('text', { x: px, y: H - pad.b + 16, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#475569' }, svg);
+      lbl.textContent = v.toFixed(3);
+    });
+    // True beta1 vertical line
+    svgEl('line', { x1: sx(0.068), y1: pad.t, x2: sx(0.068), y2: H - pad.b, stroke: '#1B365D', 'stroke-width': 2.2, 'stroke-dasharray': '5,3' }, svg);
+    var rowH = (H - pad.t - pad.b) / 20;
+    for (var i = 0; i < 20; i++) {
+      var c = cis[i], cy = pad.t + (i + 0.5) * rowH;
+      var col = c.hit ? '#2E7D32' : '#B91C1C';
+      svgEl('line', { x1: sx(c.lo), y1: cy, x2: sx(c.hi), y2: cy, stroke: col, 'stroke-width': 2.6 }, svg);
+      svgEl('line', { x1: sx(c.lo), y1: cy - 4, x2: sx(c.lo), y2: cy + 4, stroke: col, 'stroke-width': 2 }, svg);
+      svgEl('line', { x1: sx(c.hi), y1: cy - 4, x2: sx(c.hi), y2: cy + 4, stroke: col, 'stroke-width': 2 }, svg);
+      svgEl('circle', { cx: sx(c.b1), cy: cy, r: 3.3, fill: col }, svg);
+      var rl = svgEl('text', { x: pad.l - 7, y: cy + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#475569' }, svg);
+      rl.textContent = String(i + 1);
+    }
+  }
+
+  // Exact textbook 7-point sample for Tab 2
+  var X7 = [20, 40, 30, 10, 50, 70, 60];
+  var Y7 = [4.5, 6.5, 5.0, 4.0, 7.0, 8.0, 7.0];
+  var r7 = fitOLS(X7.map(function(x){ return [1, x]; }), Y7);
+  var xm7 = mean(X7);
+  var sxx7 = 0;
+  for (var i = 0; i < X7.length; i++) sxx7 += (X7[i] - xm7) * (X7[i] - xm7);
+  var tc95 = tCritTwoSided(95, 5); // 2.5706
+  var tc1s = tCritTwoSided(90, 5); // 2.0150 (one-sided 5%)
+
+  function drawTab2() {
+    var x0 = Number(document.getElementById('l5X0').value);
+    document.getElementById('l5X0Val').textContent = String(x0);
+    var y0 = r7.b[0] + r7.b[1] * x0;
+    var lev = (1 / 7) + ((x0 - xm7) * (x0 - xm7)) / sxx7;
+    var seM = Math.sqrt(r7.s2 * lev);
+    var seI = Math.sqrt(r7.s2 * (1 + lev));
+    var tM = (y0 - 7.5) / seM;
+    var tI = (y0 - 7.5) / seI;
+    var rejM = Math.abs(tM) > tc1s;
+    var rejI = Math.abs(tI) > tc1s;
+
+    document.getElementById('l5Table2').innerHTML =
+      '<tr>' +
+      '<td class="param-name">متوسط (ادّعاء شركة السماد)</td>' +
+      '<td class="num">' + fmt(y0, 2) + '</td>' +
+      '<td class="num">' + fmt(seM, 3) + '</td>' +
+      '<td class="num">[' + fmt(y0 - tc95 * seM, 2) + ', ' + fmt(y0 + tc95 * seM, 2) + ']</td>' +
+      '<td class="num">' + fmt(tM, 2) + '</td>' +
+      '<td>' + (rejM ? '<span class="badge badge-red">رفض الادّعاء</span>' : '<span class="badge badge-green">لا يُرفض</span>') + '</td>' +
+      '</tr>' +
+      '<tr>' +
+      '<td class="param-name">إفرادي (قطعة أرض وقفية واحدة)</td>' +
+      '<td class="num">' + fmt(y0, 2) + '</td>' +
+      '<td class="num">' + fmt(seI, 3) + '</td>' +
+      '<td class="num">[' + fmt(y0 - tc95 * seI, 2) + ', ' + fmt(y0 + tc95 * seI, 2) + ']</td>' +
+      '<td class="num">' + fmt(tI, 2) + '</td>' +
+      '<td>' + (rejI ? '<span class="badge badge-red">رفض الادّعاء</span>' : '<span class="badge badge-green">لا يُرفض</span>') + '</td>' +
+      '</tr>';
+
+    var svg = document.getElementById('l5Belt');
+    clearSvg(svg);
+    var ax = drawAxes(svg, 620, 310, {l:48,r:20,t:16,b:40}, 5, 95, 2.2, 11.2, 'كمية السماد X (كغ / هكتار)', 'المحصول Y (طن / هكتار)');
+    var ptsU_m = [], ptsL_m = [], ptsU_i = [], ptsL_i = [];
+    for (var xv = 5; xv <= 95; xv += 2) {
+      var yh = r7.b[0] + r7.b[1] * xv;
+      var lv = (1 / 7) + ((xv - xm7) * (xv - xm7)) / sxx7;
+      var sm = Math.sqrt(r7.s2 * lv), si = Math.sqrt(r7.s2 * (1 + lv));
+      ptsU_m.push([ax.sx(xv), ax.sy(yh + tc95 * sm)]);
+      ptsL_m.unshift([ax.sx(xv), ax.sy(yh - tc95 * sm)]);
+      ptsU_i.push([ax.sx(xv), ax.sy(yh + tc95 * si)]);
+      ptsL_i.unshift([ax.sx(xv), ax.sy(yh - tc95 * si)]);
+    }
+    var poly = function(arr){ return arr.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); };
+    svgEl('polygon', { points: poly(ptsU_i.concat(ptsL_i)), fill: '#E65100', 'fill-opacity': 0.13, stroke: '#E65100', 'stroke-width': 1.2, 'stroke-dasharray': '5,3' }, svg);
+    svgEl('polygon', { points: poly(ptsU_m.concat(ptsL_m)), fill: '#1A73E8', 'fill-opacity': 0.22, stroke: '#1A73E8', 'stroke-width': 1.3 }, svg);
+    svgEl('line', { x1: ax.sx(5), y1: ax.sy(r7.b[0] + r7.b[1] * 5), x2: ax.sx(95), y2: ax.sy(r7.b[0] + r7.b[1] * 95), stroke: '#1B365D', 'stroke-width': 2.2 }, svg);
+    // Vertical line at X0
+    svgEl('line', { x1: ax.sx(x0), y1: ax.sy(ax.y0), x2: ax.sx(x0), y2: ax.sy(ax.y1), stroke: '#64748B', 'stroke-width': 1.4, 'stroke-dasharray': '4,3' }, svg);
+    // Observed 7 points
+    for (var i = 0; i < 7; i++) {
+      svgEl('circle', { cx: ax.sx(X7[i]), cy: ax.sy(Y7[i]), r: 4.2, fill: '#1B365D', stroke: '#fff', 'stroke-width': 1 }, svg);
+    }
+    // Claim point (X0, 7.5)
+    svgEl('circle', { cx: ax.sx(x0), cy: ax.sy(7.5), r: 6.2, fill: '#B91C1C', stroke: '#fff', 'stroke-width': 1.8 }, svg);
+    // Point forecast
+    svgEl('circle', { cx: ax.sx(x0), cy: ax.sy(y0), r: 4.8, fill: '#2E7D32', stroke: '#fff', 'stroke-width': 1.5 }, svg);
+  }
+
+  document.getElementById('l5Conf').addEventListener('input', drawTab1);
+  document.getElementById('l5N').addEventListener('input', drawTab1);
+  document.getElementById('l5Draw20').addEventListener('click', function(){ seed += 37; drawTab1(); });
+  document.getElementById('l5X0').addEventListener('input', drawTab2);
+  document.getElementById('l5Set55').addEventListener('click', function(){ document.getElementById('l5X0').value = 55; drawTab2(); });
+  drawTab1();
+  drawTab2();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل العاشر: تحليل البيانات الطولية (Pooled OLS مقابل Fixed Effects) | مختبرات الاقتصاد القياسي</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #1B365D;
+  --navy-dark: #122643;
+  --blue: #1E40AF;
+  --blue-soft: #EAF3FB;
+  --blue-border: #1A73E8;
+  --green: #2E7D32;
+  --green-soft: #EDF7ED;
+  --green-border: #43A047;
+  --orange: #E65100;
+  --orange-soft: #FFF4E5;
+  --red: #B91C1C;
+  --red-soft: #FEF2F2;
+  --bg: #F4F6F9;
+  --card: #FFFFFF;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #CBD5E1;
+  --zebra: #F8FAFC;
+  --shadow: 0 2px 10px rgba(27, 54, 93, 0.08);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--blue) 100%);
+  color: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.topbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-group { display: flex; flex-direction: column; gap: 2px; }
+.brand-kicker {
+  font-size: 0.79rem;
+  color: #BFDBFE;
+  font-weight: 500;
+}
+.brand-title {
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand-sub {
+  font-size: 0.85rem;
+  color: #E2E8F0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.22);
+  transition: background 0.15s ease;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.24); text-decoration: none; }
+.nav-btn.disabled { opacity: 0.42; pointer-events: none; }
+
+.container {
+  max-width: 1140px;
+  margin: 22px auto 34px;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intro-banner {
+  background: var(--blue-soft);
+  border-right: 4px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+  color: #1E3A5F;
+}
+.intro-banner strong { color: var(--navy); }
+
+.eq-chip {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: var(--navy-dark);
+  margin-inline-start: 6px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 10px;
+}
+.tab-btn {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #F8FAFC;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.tab-btn:hover:not(.active) { background: #E2E8F0; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.charts-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .charts-2 { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.08rem; }
+}
+
+.controls-panel {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.control-group { margin-bottom: 16px; }
+.control-group:last-of-type { margin-bottom: 12px; }
+
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.control-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  background: var(--navy);
+  color: #fff;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 6px;
+}
+
+.range-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted);
+  direction: ltr;
+  margin-top: 2px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn {
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+  flex: 1 1 auto;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--blue); }
+.btn-secondary { background: #E2E8F0; color: var(--navy); }
+.btn-secondary:hover { background: #CBD5E1; }
+
+.seg-group {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.seg-btn {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-top: 3px solid var(--navy);
+  border-radius: 8px;
+  padding: 9px 10px;
+  text-align: center;
+}
+.kpi.green { border-top-color: var(--green); }
+.kpi.orange { border-top-color: var(--orange); }
+.kpi.red { border-top-color: var(--red); }
+.kpi-label {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.kpi-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+}
+
+table.results-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: #fff;
+  min-width: 560px;
+}
+table.results-table th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 7px;
+  border-bottom: 2px solid var(--navy-dark);
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid #E2E8F0;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+}
+table.results-table tbody tr:nth-child(even) td {
+  background: var(--zebra);
+}
+table.results-table td.param-name {
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy);
+}
+table.results-table td.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+table.results-table tr.summary-row td {
+  background: #F1F5F9 !important;
+  font-weight: 700;
+  border-top: 2px solid #94A3B8;
+}
+
+.bias-good { color: var(--green); }
+.bias-warn { color: var(--orange); }
+.bias-bad { color: var(--red); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-inline-start: 4px;
+}
+.badge-green { background: #DCFCE7; color: #166534; }
+.badge-orange { background: #FFEDD5; color: #9A3412; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-blue { background: #DBEAFE; color: #1E40AF; }
+
+.alert-box {
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.89rem;
+  margin-bottom: 12px;
+  border-right: 4px solid var(--green);
+  background: var(--green-soft);
+  color: #1B4332;
+}
+.alert-box.warn {
+  border-right-color: var(--orange);
+  background: var(--orange-soft);
+  color: #7C2D12;
+}
+.alert-box.danger {
+  border-right-color: var(--red);
+  background: var(--red-soft);
+  color: #7F1D1D;
+  font-weight: 600;
+}
+
+.chart-box {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 10px 6px;
+  margin-bottom: 12px;
+}
+.chart-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  direction: ltr;
+}
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.77rem;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 4px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+.legend-swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+
+.tasks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) { .tasks-grid { grid-template-columns: 1fr; } }
+
+.task-card {
+  background: var(--green-soft);
+  border: 1px solid #BBF7D0;
+  border-right: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.task-card h4 { color: var(--green); font-size: 0.92rem; margin-bottom: 4px; }
+
+.note-box {
+  background: var(--orange-soft);
+  border: 1px solid #FED7AA;
+  border-right: 4px solid var(--orange);
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 0.89rem;
+  color: #7C2D12;
+  margin-top: 12px;
+}
+
+details.disclosure {
+  background: #fff;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  overflow: hidden;
+}
+details.disclosure summary {
+  cursor: pointer;
+  padding: 13px 18px;
+  background: #F1F5F9;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.94rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+details.disclosure summary::-webkit-details-marker { display: none; }
+details.disclosure summary::after {
+  content: '▾';
+  font-size: 1rem;
+  color: var(--blue);
+  transition: transform 0.2s ease;
+}
+details.disclosure[open] summary::after { transform: rotate(180deg); }
+.disclosure-body {
+  padding: 16px 20px;
+  font-size: 0.89rem;
+  border-top: 1px solid #E2E8F0;
+}
+.disclosure-body h4 { color: var(--navy); margin: 12px 0 6px; font-size: 0.92rem; }
+.disclosure-body h4:first-child { margin-top: 0; }
+.prompt-pre {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: inherit;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+.copy-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--navy); color: #fff; }
+.copy-btn.copied { background: var(--green); border-color: var(--green); color: #fff; }
+
+.page-footer {
+  max-width: 1140px;
+  margin: 0 auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* Index page */
+.search-bar {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  background: #fff;
+  color: var(--text);
+}
+.search-bar:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.section-heading {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 22px 0 12px;
+  padding-right: 12px;
+  border-right: 4px solid var(--blue);
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.lab-card {
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid var(--green);
+  border-radius: 11px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.lab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,54,93,0.12); }
+.lab-card-num { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.lab-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.45; margin-bottom: 6px; }
+.lab-card-desc { font-size: 0.85rem; color: #475569; line-height: 1.65; }
+.lab-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lab-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.lab-card-link:hover { background: var(--blue); text-decoration: none; }
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <div class="brand-kicker">كتاب الاقتصاد القياسي — مختبرات المحاكاة القياسية التفاعلية</div>
+      <div class="brand-title">الفصل العاشر: تحليل البيانات الطولية (Pooled OLS مقابل Fixed Effects)</div>
+      <div class="brand-sub">تطبيق في الاقتصاد الاجتماعي: 20 جمعية وتعاونية غير ربحية عبر 10 سنوات</div>
+    </div>
+    <nav class="nav-links" aria-label="التنقل بين المختبرات">
+      <a class="nav-btn" href="index.html">⌂ الفهرس</a>
+      <a class="nav-btn" href="lab09.html">الفصل السابق ←</a>
+      <a class="nav-btn" href="lab11.html">→ الفصل التالي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="intro-banner">
+    <strong>فكرة المختبر:</strong> لفهم سبب تفوق <strong>نموذج التأثيرات الثابتة (FE)</strong> على المربعات الصغرى المجمّعة، يتيح لك هذا المختبر محاكاة 20 جمعية وتعاونية غير ربحية عبر 10 سنوات (200 مشاهدة) لكل منها جودة حوكمة ورأس مال اجتماعي خفي (<span class='ltr'>αᵢ</span>). <span class="eq-chip">Yᵢₜ = αᵢ + 0.50 Xᵢₜ + uᵢₜ</span>
+  </div>
+
+  
+<section class="card">
+  <div class="card-title">محاكاة البيانات الطولية: Pooled OLS مقابل التأثيرات الثابتة (FE)</div>
+  <div class="grid-2">
+    <div class="controls-panel">
+      <div class="control-group">
+        <div class="control-label">
+          <span>تباين جودة الحوكمة الخفية (<span class="ltr">σ_α</span>)</span>
+          <span class="control-val" id="l10SaVal">3.0</span>
+        </div>
+        <input type="range" id="l10Sa" min="0.5" max="5.0" step="0.25" value="3.0">
+        <div class="range-bounds"><span>0.5</span><span>2.7</span><span>5.0</span></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>ارتباط الحوكمة (<span class="ltr">αᵢ</span>) بالأوقاف (<span class="ltr">Xᵢₜ</span>)</span>
+          <span class="control-val" id="l10RhoVal">0.00</span>
+        </div>
+        <input type="range" id="l10Rho" min="-0.9" max="0.9" step="0.05" value="0.0">
+        <div class="range-bounds"><span>-0.90</span><span>0.00</span><span>+0.90</span></div>
+      </div>
+      <div class="control-group">
+        <div class="control-label">
+          <span>تشتت الخطأ العشوائي (<span class="ltr">σ_u</span>)</span>
+          <span class="control-val" id="l10SuVal">1.0</span>
+        </div>
+        <input type="range" id="l10Su" min="0.3" max="3.0" step="0.1" value="1.0">
+        <div class="range-bounds"><span>0.3</span><span>1.6</span><span>3.0</span></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="l10Resample">توليد عينة جديدة (20 جمعية × 10 سنوات)</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="l10Alert" class="alert-box">عند انعدام الارتباط بين الحوكمة الخفية (αᵢ) ونسبة الأوقاف (Xᵢₜ)، يتقارب تقديرا Pooled OLS و FE حول القيمة الحقيقية (0.50).</div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <colgroup>
+            <col style="width:28%">
+            <col style="width:14%">
+            <col style="width:15%">
+            <col style="width:15%">
+            <col style="width:14%">
+            <col style="width:14%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>طريقة التقدير</th>
+              <th>القيمة الحقيقية</th>
+              <th>التقدير (β̂₁)</th>
+              <th>مقدار التحيز</th>
+              <th>SE</th>
+              <th>إحصائية t</th>
+            </tr>
+          </thead>
+          <tbody id="l10Table"></tbody>
+        </table>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">20 جمعية وتعاونية غير ربحية: خط Pooled OLS المنحرف مقابل خطوط FE المتوازية</div>
+        <svg id="l10Chart" class="chart-svg" viewBox="0 0 620 310"></svg>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:#B91C1C;"></span> خط <span class="ltr">Pooled OLS</span></span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#1B365D;"></span> خطوط <span class="ltr">Fixed Effects</span> المتوازية (عينة 6 جمعيات للتوضيح)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section class="card">
+    <div class="card-title">جرّب ولاحظ (مهام الطالب في المختبر)</div>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <h4>التجربة الأولى: انعدام الارتباط</h4>
+        <p>اضبط شريط الارتباط بين αᵢ و Xᵢₜ عند الصفر (0.00)؛ ولاحظ أن كلا التقديرين (Pooled OLS و FE) قريبان من الميل الحقيقي (0.50).</p>
+      </div>
+      <div class="task-card">
+        <h4>التجربة الثانية: ولادة تحيز عدم التجانس</h4>
+        <p>ارفع شريط الارتباط إلى +0.80 أو −0.80؛ وراقب كيف ينحرف خط Pooled OLS بشدة عن الحقيقة (بل قد تنقلب إشارته!)، بينما يبقى تقدير Fixed Effects متماسكاً وملاصقاً للقيمة الحقيقية 0.50!</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>تنبيه نقدي (حدود المحاكاة):</strong> تُظهر المحاكاة قدرة نموذج FE على إزالة تحيز المتغيرات الخفية الثابتة عبر الزمن (αᵢ)؛ لكن تذكّر أن FE لا يعالج تحيز المتغيرات الخفية المتغيرة عبر الزمن (مثل تغيّر مجلس إدارة الجمعية أو استراتيجيتها فجأة).
+    </div>
+    <p style="margin-top:10px; font-size:0.84rem; color:#475569;"><em>للتطبيق البرمجي العملي لهيكلة البيانات الطولية، وتقدير نماذج Pooled OLS و FE و RE، وإجراء اختبار هوسمان باستخدام EViews و MATLAB، يُرجى الرجوع إلى الفصل العاشر في الدليلين البرمجيين المرافقين للكتاب.</em></p>
+  </section>
+
+  <details class="disclosure">
+    <summary>حول هذا المختبر (أمر التوليد والإفصاح المنهجي والترخيص)</summary>
+    <div class="disclosure-body">
+      <h4>1. أمر التوليد الأصلي بالذكاء الاصطناعي (للشفافية والإثراء الاختياري)</h4>
+      <pre class="prompt-pre" id="genPrompt">أنشئ لي صفحة ويب تفاعلية (ملف HTML واحد يعمل مباشرةً في المتصفح) لمحاكاة قياسية تفاعلية لبيانات طولية لـ 20 جمعية وتعاونية غير ربحية عبر 10 سنوات (200 مشاهدة) وفق المعادلة: Yᵢₜ = αᵢ + 0.50 Xᵢₜ + uᵢₜ (Y مؤشر الاستدامة المالية، X نسبة الإيرادات الوقفية، αᵢ جودة الحوكمة الخفية). زوّد الواجهة بـ 3 أشرطة تحكم (Sliders): تباين αᵢ، ودرجة الارتباط بين αᵢ و Xᵢₜ (-0.9 إلى +0.9)، وتشتت الخطأ σ. قارن لحظياً Pooled OLS و Fixed Effects (بالتحويل الداخلي) في جدول منسّق (table-layout: fixed)، مع رسم انتشار يلوّن كل جمعية بلون مميز.</pre>
+      <button type="button" class="copy-btn" onclick="copyPromptText(this, 'genPrompt')">نسخ الأمر</button>
+
+      <h4>2. بيان التحقق والمراجعة البشرية</h4>
+      <p>تم التحقق من تطبيق التحويل الداخلي (Within Transformation) بدقة مع تصحيح درجات الحرية (NT - N - 1) لحساب الخطأ المعياري لنموذج FE، وتباين الألوان العشرين للجمعيات في المخطط.</p>
+
+      <h4>3. الإصدار والترخيص والإسناد العلمي</h4>
+      <p>الإصدار: <strong>1.0</strong> (ديسمبر 2026) — مرافق لكتاب «الاقتصاد القياسي» (أصل المذكرات: أ.د. محمد أنس بن مصطفى الزرقا؛ التحديث والمراجعة: د. محمد بن إبراهيم السحيباني؛ للنشر عبر جمعية الاقتصاد الاجتماعي).</p>
+      <p>الترخيص: متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل)، مع وجوب الإشارة الصريحة إلى أي تعديلات يُجريها الطالب أو الباحث والإفصاح عن استخدام أدوات الذكاء الاصطناعي.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="page-footer">
+  مشروع كتاب الاقتصاد القياسي — مختبر الفصل 10 | يعمل محلياً داخل المتصفح دون إرسال أي بيانات خارج جهازك.
+</footer>
+
+<script>
+
+function mulberry32(a) {
+  return function() {
+    var t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeNormal(rng) {
+  var spare = null;
+  return function(mu, sd) {
+    if (mu === undefined) mu = 0;
+    if (sd === undefined) sd = 1;
+    if (spare !== null) { var v = spare; spare = null; return mu + sd * v; }
+    var u, w, s;
+    do {
+      u = rng() * 2 - 1;
+      w = rng() * 2 - 1;
+      s = u * u + w * w;
+    } while (s >= 1 || s === 0);
+    var m = Math.sqrt(-2.0 * Math.log(s) / s);
+    spare = w * m;
+    return mu + sd * (u * m);
+  };
+}
+function fmt(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return n.toFixed(d);
+}
+function fmtSigned(x, d) {
+  if (d === undefined) d = 4;
+  if (!isFinite(x)) return '—';
+  var n = Number(x.toFixed(d));
+  if (Object.is(n, -0) || n === 0) return (0).toFixed(d);
+  return (n > 0 ? '+' : '') + n.toFixed(d);
+}
+function mean(a) {
+  var s = 0;
+  for (var i = 0; i < a.length; i++) s += a[i];
+  return s / Math.max(1, a.length);
+}
+function sd(a, ddof) {
+  if (ddof === undefined) ddof = 1;
+  var m = mean(a), s = 0;
+  for (var i = 0; i < a.length; i++) { var d = a[i] - m; s += d * d; }
+  return Math.sqrt(s / Math.max(1, a.length - ddof));
+}
+function transpose(A) {
+  var m = A.length, n = A[0].length, R = [];
+  for (var j = 0; j < n; j++) {
+    R[j] = [];
+    for (var i = 0; i < m; i++) R[j][i] = A[i][j];
+  }
+  return R;
+}
+function matMul(A, B) {
+  var m = A.length, k = A[0].length, n = B[0].length, R = [];
+  for (var i = 0; i < m; i++) {
+    R[i] = [];
+    for (var j = 0; j < n; j++) {
+      var s = 0;
+      for (var p = 0; p < k; p++) s += A[i][p] * B[p][j];
+      R[i][j] = s;
+    }
+  }
+  return R;
+}
+function matInv(M) {
+  var n = M.length, A = [], I = [];
+  for (var i = 0; i < n; i++) {
+    A[i] = M[i].slice();
+    I[i] = [];
+    for (var j = 0; j < n; j++) I[i][j] = (i === j) ? 1 : 0;
+  }
+  for (var i = 0; i < n; i++) {
+    var maxR = i, maxV = Math.abs(A[i][i]);
+    for (var r = i + 1; r < n; r++) {
+      if (Math.abs(A[r][i]) > maxV) { maxV = Math.abs(A[r][i]); maxR = r; }
+    }
+    if (maxV < 1e-12) return null;
+    if (maxR !== i) {
+      var t = A[i]; A[i] = A[maxR]; A[maxR] = t;
+      t = I[i]; I[i] = I[maxR]; I[maxR] = t;
+    }
+    var piv = A[i][i];
+    for (var j = 0; j < n; j++) { A[i][j] /= piv; I[i][j] /= piv; }
+    for (var r = 0; r < n; r++) {
+      if (r === i) continue;
+      var f = A[r][i];
+      for (var j = 0; j < n; j++) {
+        A[r][j] -= f * A[i][j];
+        I[r][j] -= f * I[i][j];
+      }
+    }
+  }
+  return I;
+}
+function fitOLS(X, y) {
+  var n = X.length, k = X[0].length;
+  var Xt = transpose(X);
+  var XtX = matMul(Xt, X);
+  var XtXInv = matInv(XtX);
+  if (!XtXInv) return null;
+  var Xty = [];
+  for (var j = 0; j < k; j++) {
+    var s = 0;
+    for (var i = 0; i < n; i++) s += X[i][j] * y[i];
+    Xty[j] = [s];
+  }
+  var bMat = matMul(XtXInv, Xty);
+  var b = bMat.map(function(row){ return row[0]; });
+  var ym = mean(y), yhat = [], resid = [], sse = 0, tss = 0;
+  for (var i = 0; i < n; i++) {
+    var yh = 0;
+    for (var j = 0; j < k; j++) yh += X[i][j] * b[j];
+    yhat[i] = yh;
+    var e = y[i] - yh;
+    resid[i] = e;
+    sse += e * e;
+    var d = y[i] - ym;
+    tss += d * d;
+  }
+  var df = Math.max(1, n - k);
+  var s2 = sse / df;
+  var se = [], tstat = [];
+  for (var j = 0; j < k; j++) {
+    se[j] = Math.sqrt(Math.max(0, s2 * XtXInv[j][j]));
+    tstat[j] = se[j] > 0 ? b[j] / se[j] : 0;
+  }
+  var r2 = tss > 0 ? Math.max(0, 1 - sse / tss) : 0;
+  var adjR2 = n > k ? 1 - (1 - r2) * (n - 1) / df : r2;
+  var dwNum = 0;
+  for (var i = 1; i < n; i++) { var de = resid[i] - resid[i - 1]; dwNum += de * de; }
+  var dw = sse > 0 ? dwNum / sse : 2;
+  return { b: b, se: se, t: tstat, yhat: yhat, resid: resid, s2: s2, s: Math.sqrt(s2), sse: sse, tss: tss, r2: r2, adjR2: adjR2, dw: dw, XtXInv: XtXInv, df: df, n: n, k: k };
+}
+function whiteSE(X, resid, XtXInv) {
+  var n = X.length, k = X[0].length, meat = [];
+  for (var a = 0; a < k; a++) { meat[a] = []; for (var b = 0; b < k; b++) meat[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) meat[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, meat), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function neweyWestSE(X, resid, XtXInv, L) {
+  if (L === undefined) L = 4;
+  var n = X.length, k = X[0].length, S = [];
+  for (var a = 0; a < k; a++) { S[a] = []; for (var b = 0; b < k; b++) S[a][b] = 0; }
+  for (var i = 0; i < n; i++) {
+    var e2 = resid[i] * resid[i];
+    for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) S[a][b] += X[i][a] * X[i][b] * e2;
+  }
+  for (var lag = 1; lag <= L; lag++) {
+    var w = 1 - lag / (L + 1);
+    for (var i = lag; i < n; i++) {
+      var ee = resid[i] * resid[i - lag];
+      for (var a = 0; a < k; a++) for (var b = 0; b < k; b++) {
+        S[a][b] += w * ee * (X[i][a] * X[i - lag][b] + X[i - lag][a] * X[i][b]);
+      }
+    }
+  }
+  var scale = n / Math.max(1, n - k);
+  var cov = matMul(matMul(XtXInv, S), XtXInv);
+  var out = [];
+  for (var j = 0; j < k; j++) out[j] = Math.sqrt(Math.max(0, scale * cov[j][j]));
+  return out;
+}
+function erfApprox(x) {
+  var sign = x >= 0 ? 1 : -1;
+  x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return sign * y;
+}
+function normalCDF(x) { return 0.5 * (1 + erfApprox(x / Math.SQRT2)); }
+function tCritTwoSided(confPct, df) {
+  var zMap = { 90: 1.6449, 95: 1.9600, 99: 2.5758 };
+  var z = zMap[confPct] || 1.9600;
+  var d = Math.max(1, df);
+  if (d === 1 && confPct === 95) return 12.7062;
+  if (d === 2 && confPct === 95) return 4.3027;
+  if (d === 3 && confPct === 95) return 3.1824;
+  if (d === 4 && confPct === 95) return 2.7764;
+  if (d === 5 && confPct === 95) return 2.5706;
+  if (d === 1 && confPct === 90) return 6.3138;
+  if (d === 2 && confPct === 90) return 2.9200;
+  if (d === 5 && confPct === 90) return 2.0150;
+  if (d === 1 && confPct === 99) return 63.6567;
+  if (d === 2 && confPct === 99) return 9.9248;
+  if (d === 5 && confPct === 99) return 4.0321;
+  var g1 = (z * z * z + z) / (4 * d);
+  var g2 = (5 * Math.pow(z, 5) + 16 * Math.pow(z, 3) + 3 * z) / (96 * d * d);
+  var g3 = (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * Math.pow(z, 3) - 15 * z) / (384 * d * d * d);
+  return z + g1 + g2 + g3;
+}
+function approxP(tVal, df) {
+  var t = Math.abs(tVal);
+  if (!isFinite(t)) return 0;
+  var d = Math.max(2, df);
+  var z = Math.sqrt((d - 0.6667) * Math.log(1 + (t * t) / d));
+  return Math.max(0, Math.min(1, 2 * (1 - normalCDF(z))));
+}
+function fmtP(p) { return p < 0.0001 ? '< 0.0001' : p.toFixed(4); }
+
+function svgEl(tag, attrs, parent) {
+  var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+function clearSvg(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function niceTicks(minV, maxV, count) {
+  if (count === undefined) count = 5;
+  if (!isFinite(minV) || !isFinite(maxV)) { minV = 0; maxV = 1; }
+  if (Math.abs(maxV - minV) < 1e-9) { minV -= 1; maxV += 1; }
+  var raw = (maxV - minV) / count;
+  var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  var norm = raw / mag;
+  var step = norm < 1.5 ? 1 * mag : norm < 3.5 ? 2 * mag : norm < 7.5 ? 5 * mag : 10 * mag;
+  var start = Math.floor(minV / step) * step;
+  var end = Math.ceil(maxV / step) * step;
+  var out = [];
+  for (var v = start; v <= end + step * 1e-6; v += step) out.push(Number(v.toPrecision(10)));
+  return out;
+}
+function fmtTick(v) {
+  if (Math.abs(v) >= 1000) return v.toFixed(0);
+  if (Math.abs(v) >= 10) return Number(v.toFixed(1)).toString();
+  return Number(v.toFixed(2)).toString();
+}
+function drawAxes(svg, W, H, pad, xMin, xMax, yMin, yMax, xLabel, yLabel) {
+  var xT = niceTicks(xMin, xMax, 5);
+  var yT = niceTicks(yMin, yMax, 5);
+  var x0 = xT[0], x1 = xT[xT.length - 1];
+  var y0 = yT[0], y1 = yT[yT.length - 1];
+  var sx = function(x) { return pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r); };
+  var sy = function(y) { return H - pad.b - (y - y0) / (y1 - y0) * (H - pad.t - pad.b); };
+  svgEl('rect', { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: '#FCFDFE', stroke: '#CBD5E1', 'stroke-width': 1 }, svg);
+  xT.forEach(function(v) {
+    var px = sx(v);
+    svgEl('line', { x1: px, y1: pad.t, x2: px, y2: H - pad.b, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: px, y: H - pad.b + 16, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  yT.forEach(function(v) {
+    var py = sy(v);
+    svgEl('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-width': 1 }, svg);
+    var t = svgEl('text', { x: pad.l - 7, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, svg);
+    t.textContent = fmtTick(v);
+  });
+  if (xLabel) {
+    var xl = svgEl('text', { x: (pad.l + W - pad.r) / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D' }, svg);
+    xl.textContent = xLabel;
+  }
+  if (yLabel) {
+    var cy = (pad.t + H - pad.b) / 2;
+    var yl = svgEl('text', { x: 14, y: cy, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': '600', fill: '#1B365D', transform: 'rotate(-90 14 ' + cy + ')' }, svg);
+    yl.textContent = yLabel;
+  }
+  return { sx: sx, sy: sy, x0: x0, x1: x1, y0: y0, y1: y1 };
+}
+function setupTabs(onSwitch) {
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.toggle('active', p.id === target);
+      });
+      if (typeof onSwitch === 'function') onSwitch(target);
+    });
+  });
+}
+function copyPromptText(btn, preId) {
+  var text = document.getElementById(preId).innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ markCopied(btn); }).catch(function(){ fallbackCopy(text, btn); });
+  } else { fallbackCopy(text, btn); }
+}
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); markCopied(btn); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function markCopied(btn) {
+  var old = btn.innerText;
+  btn.innerText = 'تم النسخ ✓';
+  btn.classList.add('copied');
+  setTimeout(function() { btn.innerText = old; btn.classList.remove('copied'); }, 1800);
+}
+
+
+(function() {
+  var seed = 1007;
+  var N = 20, T = 10;
+  var palette = ['#1E40AF','#2E7D32','#D97706','#7C3AED','#0891B2','#BE123C','#4F46E5','#15803D','#B45309','#6D28D9','#0E7490','#9F1239','#2563EB','#16A34A','#CA8A04','#9333EA','#0284C7','#E11D48','#334155','#4D7C0F'];
+  var base = null;
+  function gen() {
+    var rng = mulberry32(seed), norm = makeNormal(rng);
+    var zAlpha = [], zXunit = [], xWithin = [], uRaw = [];
+    for (var i = 0; i < N; i++) {
+      zAlpha.push(norm(0, 1));
+      zXunit.push(norm(0, 1));
+      var xw = [], ur = [];
+      for (var t = 0; t < T; t++) {
+        xw.push(norm(0, 1.3));
+        ur.push(norm(0, 1));
+      }
+      xWithin.push(xw); uRaw.push(ur);
+    }
+    base = { zAlpha: zAlpha, zXunit: zXunit, xWithin: xWithin, uRaw: uRaw };
+  }
+  function update() {
+    var sa = Number(document.getElementById('l10Sa').value);
+    var rho = Number(document.getElementById('l10Rho').value);
+    var su = Number(document.getElementById('l10Su').value);
+    document.getElementById('l10SaVal').textContent = sa.toFixed(2);
+    document.getElementById('l10RhoVal').textContent = (rho > 0 ? '+' : '') + rho.toFixed(2);
+    document.getElementById('l10SuVal').textContent = su.toFixed(1);
+
+    var sr = Math.sqrt(Math.max(0, 1 - rho * rho));
+    var xAll = [], yAll = [], grp = [], alphas = [], xMeans = [], yMeans = [];
+    for (var i = 0; i < N; i++) {
+      var ai = sa * base.zAlpha[i];
+      var xCenter = 10 + 3.0 * (rho * base.zAlpha[i] + sr * base.zXunit[i]);
+      alphas.push(ai);
+      var xs = [], ys = [];
+      for (var t = 0; t < T; t++) {
+        var xit = xCenter + base.xWithin[i][t];
+        var yit = 5.0 + ai + 0.50 * xit + su * base.uRaw[i][t];
+        xs.push(xit); ys.push(yit);
+        xAll.push(xit); yAll.push(yit); grp.push(i);
+      }
+      xMeans.push(mean(xs)); yMeans.push(mean(ys));
+    }
+    var rPool = fitOLS(xAll.map(function(x){ return [1, x]; }), yAll);
+
+    // Within transformation (Fixed Effects)
+    var num = 0, den = 0;
+    for (var k = 0; k < xAll.length; k++) {
+      var g = grp[k];
+      var xd = xAll[k] - xMeans[g];
+      var yd = yAll[k] - yMeans[g];
+      num += xd * yd; den += xd * xd;
+    }
+    var bFE = num / den;
+    var sseFE = 0;
+    var feInts = [];
+    for (var i = 0; i < N; i++) feInts.push(yMeans[i] - bFE * xMeans[i]);
+    for (var k = 0; k < xAll.length; k++) {
+      var g = grp[k];
+      var e = (yAll[k] - yMeans[g]) - bFE * (xAll[k] - xMeans[g]);
+      sseFE += e * e;
+    }
+    var dfFE = N * T - N - 1;
+    var s2FE = sseFE / dfFE;
+    var seFE = Math.sqrt(s2FE / den);
+    var tFE = bFE / seFE;
+
+    var biasP = rPool.b[1] - 0.50;
+    var biasFE = bFE - 0.50;
+    var al = document.getElementById('l10Alert');
+    if (Math.abs(biasP) < 0.10) {
+      al.className = 'alert-box';
+      al.textContent = 'توافق بين النموذجين: لانخفاض الارتباط بين الحوكمة الخفية (αᵢ) ونسبة الأوقاف (Xᵢₜ)، يبقى تقدير Pooled OLS قريباً من Fixed Effects والقيمة الحقيقية (0.50).';
+    } else if (Math.abs(biasP) < 0.35) {
+      al.className = 'alert-box warn';
+      al.textContent = 'تحيّز واضح لـ Pooled OLS (مقدار التحيز ' + fmtSigned(biasP, 3) + ')! بينما يعزل نموذج التأثيرات الثابتة (FE) أثر αᵢ ويبقى ملاصقاً للحقيقة (' + fmt(bFE, 3) + ').';
+    } else {
+      al.className = 'alert-box danger';
+      al.textContent = 'تشويه حاد لعدم التجانس غير المشاهَد! انحرف تقدير Pooled OLS إلى ' + fmt(rPool.b[1], 3) + (rPool.b[1] < 0 ? ' (انقلبت إشارته!)' : '') + '، في حين أنقذ نموذج Fixed Effects التقدير (' + fmt(bFE, 3) + ')!';
+    }
+
+    document.getElementById('l10Table').innerHTML =
+      '<tr><td class="param-name"><span class="ltr">Pooled OLS</span> (مجمّع)</td><td class="num">0.5000</td><td class="num">' + fmt(rPool.b[1], 4) + '</td><td class="num ' + (Math.abs(biasP) < 0.1 ? 'bias-good' : 'bias-bad') + '">' + fmtSigned(biasP, 4) + '</td><td class="num">' + fmt(rPool.se[1], 4) + '</td><td class="num">' + fmt(rPool.t[1], 2) + '</td></tr>' +
+      '<tr><td class="param-name"><span class="ltr">Fixed Effects</span> (داخلي)</td><td class="num">0.5000</td><td class="num bias-good">' + fmt(bFE, 4) + '</td><td class="num bias-good">' + fmtSigned(biasFE, 4) + '</td><td class="num">' + fmt(seFE, 4) + '</td><td class="num">' + fmt(tFE, 2) + '</td></tr>';
+
+    var svg = document.getElementById('l10Chart'); clearSvg(svg);
+    var xMin = Math.min.apply(null, xAll) - 0.5, xMax = Math.max.apply(null, xAll) + 0.5;
+    var yMin = Math.min.apply(null, yAll) - 0.8, yMax = Math.max.apply(null, yAll) + 0.8;
+    var ax = drawAxes(svg, 620, 310, {l:48,r:20,t:16,b:40}, xMin, xMax, yMin, yMax, 'نسبة الإيرادات الوقفية والاستثمارية (Xᵢₜ)', 'مؤشر الاستدامة المالية (Yᵢₜ)');
+    // Show individual FE lines for 6 evenly spread units so chart stays clean
+    for (var i = 0; i < N; i += 3) {
+      var lx1 = xMeans[i] - 2.3, lx2 = xMeans[i] + 2.3;
+      svgEl('line', { x1: ax.sx(lx1), y1: ax.sy(feInts[i] + bFE * lx1), x2: ax.sx(lx2), y2: ax.sy(feInts[i] + bFE * lx2), stroke: palette[i], 'stroke-width': 1.9, opacity: 0.9 }, svg);
+    }
+    // Pooled OLS line
+    svgEl('line', { x1: ax.sx(ax.x0), y1: ax.sy(rPool.b[0] + rPool.b[1] * ax.x0), x2: ax.sx(ax.x1), y2: ax.sy(rPool.b[0] + rPool.b[1] * ax.x1), stroke: '#B91C1C', 'stroke-width': 2.8, 'stroke-dasharray': '7,4' }, svg);
+    for (var k = 0; k < xAll.length; k++) {
+      svgEl('circle', { cx: ax.sx(xAll[k]), cy: ax.sy(yAll[k]), r: 3.4, fill: palette[grp[k]], opacity: 0.72 }, svg);
+    }
+  }
+  document.getElementById('l10Sa').addEventListener('input', update);
+  document.getElementById('l10Rho').addEventListener('input', update);
+  document.getElementById('l10Su').addEventListener('input', update);
+  document.getElementById('l10Resample').addEventListener('click', function(){ seed += 67; gen(); update(); });
+  gen(); update();
+})();
+
+</script>
+</body>
+</html>
