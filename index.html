@@ -656,6 +656,81 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
 }
 .hero-stat b { display: block; font-size: 1.25rem; color: #fff; }
 .hero-stat span { font-size: 0.8rem; color: #DBEAFE; }
+
+.quick-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-top: 8px;
+  transition: opacity 0.15s ease;
+}
+.quick-jump:hover { opacity: 0.9; text-decoration: none; }
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.pack-card {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-top: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pack-card.ev { border-top-color: #1E40AF; }
+.pack-card.ml { border-top-color: #E65100; }
+.pack-card.all { border-top-color: #2E7D32; }
+.pack-card h3 { font-size: 0.98rem; color: var(--navy); margin-bottom: 2px; }
+.pack-card p { font-size: 0.83rem; color: #475569; line-height: 1.6; }
+.pack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff !important;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.pack-card.ev .pack-btn { background: #1E40AF; }
+.pack-card.ml .pack-btn { background: #C2410C; }
+.pack-card.all .pack-btn { background: #2E7D32; }
+.pack-btn:hover { opacity: 0.9; text-decoration: none; }
+.dl-chip {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: 'Courier New', monospace;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--navy-dark) !important;
+  margin: 2px 1px;
+  white-space: nowrap;
+}
+.dl-chip:hover { background: var(--blue-soft); border-color: var(--blue-border); text-decoration: none; }
+.dl-chip.xlsx { border-color: #86EFAC; background: #F0FDF4; color: #166534 !important; }
+.dl-chip.prg  { border-color: #93C5FD; background: #EFF6FF; color: #1E40AF !important; }
+.dl-chip.mfile{ border-color: #FDBA74; background: #FFF7ED; color: #9A3412 !important; }
+.dl-note { font-size: 0.79rem; color: var(--muted); }
+
 </style>
 </head>
 <body>
@@ -668,16 +743,17 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
     </div>
     <div class="hero-stats">
       <div class="hero-stat"><b>12</b><span>مختبراً تفاعلياً (لكل فصل مختبر)</span></div>
-      <div class="hero-stat"><b>100%</b><span>تعمل مباشرةً في المتصفح دون تثبيت</span></div>
-      <div class="hero-stat"><b>RTL</b><span>متوافقة مع الجوال والحاسوب ورموز QR</span></div>
-      <div class="hero-stat"><b>مفتوح</b><span>أمر التوليد والإفصاح أسفل كل مختبر</span></div>
+      <div class="hero-stat"><b>11</b><span>ملف بيانات تدريبية (Excel)</span></div>
+      <div class="hero-stat"><b>24</b><span>ملف كود جاهز (EViews و MATLAB)</span></div>
+      <div class="hero-stat"><b>مفتوح</b><span>إفصاح منهجي ورخصة CC BY-NC-SA</span></div>
     </div>
   </div>
 </header>
 
 <main class="container">
   <div class="intro-banner">
-    <strong>كيف تستفيد من هذه المختبرات؟</strong> اختر مختبر الفصل أدناه (أو امسح رمز <strong>QR</strong> في النسخة المطبوعة من الكتاب)، ثم حرّك <strong>أشرطة التحكم</strong> ونفّذ مهمتَي «جرّب ولاحظ» لترى القواعد القياسية تتشكّل أمام عينيك. جميع التطبيقات مستلهمة من قضايا <strong>الاقتصاد الاجتماعي</strong> (الأوقاف، الزكاة، التعاونيات، التمويل الأصغر، والقطاع غير الربحي).
+    <strong>كيف تستفيد من هذه المختبرات؟</strong> اختر مختبر الفصل أدناه (أو امسح رمز <strong>QR</strong> في النسخة المطبوعة من الكتاب)، ثم حرّك <strong>أشرطة التحكم</strong> ونفّذ مهمتَي «جرّب ولاحظ» لترى القواعد القياسية تتشكّل أمام عينيك. جميع التطبيقات مستلهمة من قضايا <strong>الاقتصاد الاجتماعي</strong> (الأوقاف، الزكاة، التعاونيات، التمويل الأصغر، والقطاع غير الربحي).<br>
+    <a class="quick-jump" href="#downloads">⬇ الانتقال المباشر إلى تحميل ملفات البيانات (Excel) وأكواد EViews و MATLAB</a>
   </div>
 
   <input type="search" id="labSearch" class="search-bar" placeholder="ابحث عن فصل أو موضوع (مثلاً: كوب-دوغلاس، التكامل المشترك، هوسمان، Lasso)...">
@@ -814,6 +890,154 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
         </article></div>
   </section>
 
+
+  <section id="downloads" class="card" style="margin-top:26px;">
+    <div class="card-title">
+      <span>حزمة ملفات البيانات التدريبية والأكواد الجاهزة (EViews 15 و MATLAB R2026b)</span>
+      <span class="badge badge-green">تحميل مباشر ومجاني</span>
+    </div>
+    <p style="font-size:0.9rem; color:#334155; margin-bottom:14px;">
+      تفعيلًا للإحالات الواردة في الدليلين البرمجيين المرافقين للكتاب، يمكنك تحميل الحزمة الجاهزة للتشغيل الفوري بنقرة واحدة (حيث جُمعت ملفات الإكسل مع الأكواد في مجلد واحد لتعمل مباشرةً دون تعديل المسار)، أو تحميل أي ملف بيانات أو كود لكل فصل على حدة من الجدول أدناه.
+    </p>
+
+    <div class="pack-grid">
+      <div class="pack-card ev">
+        <div>
+          <h3>حزمة تطبيقات EViews 15 الجاهزة</h3>
+          <p>تضم جميع ملفات البيانات (11 ملف Excel) وجميع برامج الأوامر (12 ملف <span class="ltr">.prg</span>) في مجلد واحد للتشغيل المباشر.</p>
+        </div>
+        <a class="pack-btn" href="downloads/econometrics_eviews15_pack.zip" download>⬇ تحميل حزمة EViews 15 (ZIP)</a>
+      </div>
+
+      <div class="pack-card ml">
+        <div>
+          <h3>حزمة تطبيقات MATLAB R2026b الجاهزة</h3>
+          <p>تضم جميع ملفات البيانات (11 ملف Excel) وجميع الملفات الميمية (12 ملف <span class="ltr">.m</span>) متوافقة مع الحاسوب و<span class="ltr">MATLAB Online</span>.</p>
+        </div>
+        <a class="pack-btn" href="downloads/econometrics_matlab_pack.zip" download>⬇ تحميل حزمة MATLAB R2026b (ZIP)</a>
+      </div>
+
+      <div class="pack-card all">
+        <div>
+          <h3>الحزمة الشاملة (البيانات + الدليلين)</h3>
+          <p>تضم جميع الملفات الـ 35 منظمةً في ثلاثة مجلدات مستقلة (<span class="ltr">data/</span> و<span class="ltr">eviews/</span> و<span class="ltr">matlab/</span>) للأساتذة والباحثين.</p>
+        </div>
+        <a class="pack-btn" href="downloads/econometrics_all_data_and_code.zip" download>⬇ تحميل الحزمة الشاملة (ZIP)</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="results-table" style="min-width:680px;">
+        <colgroup>
+          <col style="width:13%">
+          <col style="width:27%">
+          <col style="width:22%">
+          <col style="width:19%">
+          <col style="width:19%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>الفصل</th>
+            <th>موضوع التطبيق البرمجي</th>
+            <th>ملف البيانات (Excel)</th>
+            <th>برنامج EViews 15</th>
+            <th>كود MATLAB R2026b</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr class="dl-row" data-search="الفصل الأول جودة البيانات ومبدأ غيغو (C و Y) data_ch01.xlsx ch01_data_check.prg ch01_data_check.m">
+          <td class="param-name" style="text-align:center;">الفصل الأول</td>
+          <td class="param-name">جودة البيانات ومبدأ غيغو (C و Y)</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch01.xlsx" download>data_ch01.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch01_data_check.prg" download>ch01_data_check.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch01_data_check.m" download>ch01_data_check.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الثاني محاكاة نظرية النهاية المركزية والسببية (إثرائي)  ch02_clt_causality.prg ch02_clt_causality.m">
+          <td class="param-name" style="text-align:center;">الفصل الثاني</td>
+          <td class="param-name">محاكاة نظرية النهاية المركزية والسببية (إثرائي)</td>
+          <td><span class="dl-note">توليد محاكاة داخل الكود</span></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch02_clt_causality.prg" download>ch02_clt_causality.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch02_clt_causality.m" download>ch02_clt_causality.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الثالث الانحدار البسيط (OLS) — مثال الوقف الزراعي data_ch03_waqf.xlsx ch03_simple_ols.prg ch03_simple_ols.m">
+          <td class="param-name" style="text-align:center;">الفصل الثالث</td>
+          <td class="param-name">الانحدار البسيط (OLS) — مثال الوقف الزراعي</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch03_waqf.xlsx" download>data_ch03_waqf.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch03_simple_ols.prg" download>ch03_simple_ols.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch03_simple_ols.m" download>ch03_simple_ols.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الرابع الانحدار المتعدد واللوغاريتمي والمتغير الصوري data_ch04_imports.xlsx ch04_multiple_dummy.prg ch04_multiple_dummy.m">
+          <td class="param-name" style="text-align:center;">الفصل الرابع</td>
+          <td class="param-name">الانحدار المتعدد واللوغاريتمي والمتغير الصوري</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch04_imports.xlsx" download>data_ch04_imports.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch04_multiple_dummy.prg" download>ch04_multiple_dummy.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch04_multiple_dummy.m" download>ch04_multiple_dummy.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الخامس الاستدلال وفترات الثقة وحزام التنبؤ (X₀ = 55) data_ch03_waqf.xlsx ch05_inference.prg ch05_inference.m">
+          <td class="param-name" style="text-align:center;">الفصل الخامس</td>
+          <td class="param-name">الاستدلال وفترات الثقة وحزام التنبؤ (X₀ = 55)</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch03_waqf.xlsx" download>data_ch03_waqf.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch05_inference.prg" download>ch05_inference.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch05_inference.m" download>ch05_inference.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل السادس التشخيص (VIF, BPG, White, LM, RESET) و HAC data_ch04_imports.xlsx data_ch06_cross.xlsx ch06_diagnostics_hac.prg ch06_diagnostics_hac.m">
+          <td class="param-name" style="text-align:center;">الفصل السادس</td>
+          <td class="param-name">التشخيص (VIF, BPG, White, LM, RESET) و HAC</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch04_imports.xlsx" download>data_ch04_imports.xlsx</a><br><a class="dl-chip xlsx" href="data/data_ch06_cross.xlsx" download>data_ch06_cross.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch06_diagnostics_hac.prg" download>ch06_diagnostics_hac.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch06_diagnostics_hac.m" download>ch06_diagnostics_hac.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل السابع منحنى إنجل وقانون إنجل ودمج البيانات (ستون) data_ch07_engel.xlsx data_ch07_ts.xlsx ch07_engel_pooling.prg ch07_engel_pooling.m">
+          <td class="param-name" style="text-align:center;">الفصل السابع</td>
+          <td class="param-name">منحنى إنجل وقانون إنجل ودمج البيانات (ستون)</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch07_engel.xlsx" download>data_ch07_engel.xlsx</a><br><a class="dl-chip xlsx" href="data/data_ch07_ts.xlsx" download>data_ch07_ts.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch07_engel_pooling.prg" download>ch07_engel_pooling.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch07_engel_pooling.m" download>ch07_engel_pooling.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الثامن دالة إنتاج كوب-دوغلاس وغلة الحجم و MP_L data_ch08_prod.xlsx ch08_cobb_douglas.prg ch08_cobb_douglas.m">
+          <td class="param-name" style="text-align:center;">الفصل الثامن</td>
+          <td class="param-name">دالة إنتاج كوب-دوغلاس وغلة الحجم و MP_L</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch08_prod.xlsx" download>data_ch08_prod.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch08_cobb_douglas.prg" download>ch08_cobb_douglas.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch08_cobb_douglas.m" download>ch08_cobb_douglas.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل التاسع السلاسل الزمنية و ADF والتكامل المشترك و ECM data_ch09_ts.xlsx ch09_timeseries_ecm.prg ch09_timeseries_ecm.m">
+          <td class="param-name" style="text-align:center;">الفصل التاسع</td>
+          <td class="param-name">السلاسل الزمنية و ADF والتكامل المشترك و ECM</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch09_ts.xlsx" download>data_ch09_ts.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch09_timeseries_ecm.prg" download>ch09_timeseries_ecm.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch09_timeseries_ecm.m" download>ch09_timeseries_ecm.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل العاشر البيانات الطولية (Pooled, FE, RE) وهوسمان data_ch10_panel.xlsx ch10_panel_hausman.prg ch10_panel_hausman.m">
+          <td class="param-name" style="text-align:center;">الفصل العاشر</td>
+          <td class="param-name">البيانات الطولية (Pooled, FE, RE) وهوسمان</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch10_panel.xlsx" download>data_ch10_panel.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch10_panel_hausman.prg" download>ch10_panel_hausman.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch10_panel_hausman.m" download>ch10_panel_hausman.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الحادي عشر المعادلات الآنية (2SLS) والمضاعفات الحركية data_ch11_macro.xlsx ch11_tsls_macro_model.prg ch11_tsls_macro_model.m">
+          <td class="param-name" style="text-align:center;">الفصل الحادي عشر</td>
+          <td class="param-name">المعادلات الآنية (2SLS) والمضاعفات الحركية</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch11_macro.xlsx" download>data_ch11_macro.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch11_tsls_macro_model.prg" download>ch11_tsls_macro_model.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch11_tsls_macro_model.m" download>ch11_tsls_macro_model.m</a></td>
+        </tr>
+        <tr class="dl-row" data-search="الفصل الثاني عشر الانحدار المنتظم (Lasso / Ridge) و Binary Logit data_ch12_targeting.xlsx ch12_lasso_logit.prg ch12_lasso_logit.m">
+          <td class="param-name" style="text-align:center;">الفصل الثاني عشر</td>
+          <td class="param-name">الانحدار المنتظم (Lasso / Ridge) و Binary Logit</td>
+          <td><a class="dl-chip xlsx" href="data/data_ch12_targeting.xlsx" download>data_ch12_targeting.xlsx</a></td>
+          <td><a class="dl-chip prg" href="code/eviews/ch12_lasso_logit.prg" download>ch12_lasso_logit.prg</a></td>
+          <td><a class="dl-chip mfile" href="code/matlab/ch12_lasso_logit.m" download>ch12_lasso_logit.m</a></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem; color:#64748B;">
+      <strong>ملحوظة منهجية:</strong> جميع ملفات البيانات التدريبية مُعدّة لأغراض التدريب الصفي وفق معادلات الدليلين (باستثناء بيانات الوقف الزراعي <span class="ltr">data_ch03_waqf.xlsx</span> المطابقة حرفياً لمتن الكتاب). لتشغيل أي ملف كود فردي، ضع ملف الإكسل المناظر له في المجلد النشط نفسه.
+    </p>
+  </section>
+
   <details class="disclosure">
     <summary>الإفصاح المنهجي والترخيص وحول استخدام الذكاء الاصطناعي</summary>
     <div class="disclosure-body">
@@ -822,7 +1046,7 @@ details.disclosure[open] summary::after { transform: rotate(180deg); }
       <h4>الخصوصية والعمل دون اتصال</h4>
       <p>تعمل جميع صفحات المختبرات كملفات HTML مستقلة داخل متصفح المستخدم محلياً بالكامل دون إرسال أي بيانات إلى أي خادم خارجي، ودون الحاجة إلى مكتبات JavaScript خارجية.</p>
       <h4>الإصدار والترخيص</h4>
-      <p>الإصدار: <strong>1.1</strong> (ديسمبر 2026) — متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل).</p>
+      <p>الإصدار: <strong>1.2</strong> (ديسمبر 2026) — متاح للاستخدام التعليمي غير التجاري وفق رخصة المشاع الإبداعي <span class="ltr">CC BY-NC-SA 4.0</span> (نَسب المُصنَّف — غير تجاري — الترخيص بالمثل).</p>
     </div>
   </details>
 </main>
@@ -844,6 +1068,10 @@ document.getElementById('labSearch').addEventListener('input', function() {
       if (c.style.display !== 'none') vis = true;
     });
     sec.style.display = vis ? '' : 'none';
+  });
+  document.querySelectorAll('.dl-row').forEach(function(row) {
+    var hay = (row.getAttribute('data-search') || '').toLowerCase();
+    row.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
   });
 });
 </script>
